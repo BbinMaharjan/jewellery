@@ -1,14 +1,13 @@
 "use client";
 
-import { Header } from "@/components/public/header";
-import { HeroSection } from "@/components/public/hero-section";
-import { TodayGoldRate } from "@/components/public/today-gold-rate";
-import { TodaySilverRate } from "@/components/public/today-silver-rate";
-import { RateInfo } from "@/components/public/rate-info";
-import { HistoricalRatePreview } from "@/components/public/historical-rate-preview";
 import { AboutSection } from "@/components/public/about-section";
 import { ContactSection } from "@/components/public/contact-section";
 import { Footer } from "@/components/public/footer";
+import { HeroSection } from "@/components/public/hero-section";
+import { HistoricalRatePreview } from "@/components/public/historical-rate-preview";
+import { RateInfo } from "@/components/public/rate-info";
+import { TodayGoldRate } from "@/components/public/today-gold-rate";
+import { TodaySilverRate } from "@/components/public/today-silver-rate";
 import { useTodayRate } from "@/hooks/use-today-rate";
 
 export function HomeClient() {
@@ -26,8 +25,15 @@ export function HomeClient() {
         <main>
           <HeroSection />
           <div className="py-12">
-            <TodayGoldRate rates={null} />
-            <TodaySilverRate rates={null} />
+            <TodayGoldRate
+              rates={{
+                gold: {
+                  gold24K: { perTola: 0, per10Gram: 0 },
+                  gold22K: { perTola: 0, per10Gram: 0 },
+                },
+              }}
+            />
+            <TodaySilverRate rates={{ silver: { perTola: 0, per10Gram: 0 } }} />
             <RateInfo />
             <HistoricalRatePreview />
             <AboutSection />
@@ -44,8 +50,21 @@ export function HomeClient() {
       <main>
         <HeroSection />
         <div className="py-12">
-          <TodayGoldRate rates={data?.goldRates ?? null} />
-          <TodaySilverRate rates={data?.silverRates ?? null} />
+          <TodayGoldRate
+            rates={
+              data?.goldRates ?? {
+                gold: {
+                  gold24K: { perTola: 0, per10Gram: 0 },
+                  gold22K: { perTola: 0, per10Gram: 0 },
+                },
+              }
+            }
+          />
+          <TodaySilverRate
+            rates={
+              data?.silverRates ?? { silver: { perTola: 0, per10Gram: 0 } }
+            }
+          />
           <RateInfo />
           <HistoricalRatePreview />
           <AboutSection />

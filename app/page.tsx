@@ -3,8 +3,8 @@ export const metadata = {
   description: "Today's gold and silver rates in Nepal",
 };
 
-import { HomeClient } from "@/components/public/home-client";
+import { HomeContent } from "@/components/public/home-content";
 
 export default function HomePage() {
-  return <HomeClient />;
+  return <HomeContent />;
 }

@@ -1,3 +1,5 @@
+"use client";
+
 import { Card } from "antd";
 import { useState, useEffect } from "react";
 
