@@ -1,10 +1,10 @@
 export const metadata = {
-  title: "Jeweller Rate Management - Premium Rates",
+  title: "[SHOP NAME] - Today's Gold & Silver Rates",
   description: "Today's gold and silver rates in Nepal",
 };
 
-import { HomeContent } from "@/components/public/home-content";
+import { Landing } from "@/components/public/landing";
 
 export default function HomePage() {
-  return <HomeContent />;
+  return <Landing />;
 }
