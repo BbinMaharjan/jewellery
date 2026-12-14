@@ -1,0 +1,256 @@
+"use client";
+
+import React from "react";
+
+function FooterDiamondLogo({
+  className = "w-14 h-14",
+}: {
+  className?: string;
+}) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 100 105"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Faceted Diamond Crown */}
+      <polygon
+        points="37,8 63,8 73,21 50,45 27,21"
+        stroke="#E5A93B"
+        strokeWidth="3.2"
+        strokeLinejoin="round"
+      />
+      <line
+        x1="27"
+        y1="21"
+        x2="73"
+        y2="21"
+        stroke="#E5A93B"
+        strokeWidth="2.8"
+      />
+      <polyline
+        points="37,8 42,21 50,45 58,21 63,8"
+        stroke="#E5A93B"
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+      <polyline
+        points="42,21 50,8 58,21"
+        stroke="#E5A93B"
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+      />
+
+      {/* Outer & Inner Ring Bands */}
+      <path
+        d="M 29 36 A 33 33 0 1 0 71 36"
+        stroke="#E5A93B"
+        strokeWidth="4.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M 33 42 A 25 25 0 1 0 67 42"
+        stroke="#E5A93B"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function ScenicSkylineDivider() {
+  return (
+    <div className="relative w-full overflow-hidden leading-none select-none pointer-events-none pt-6 sm:pt-10">
+      <svg
+        viewBox="0 0 1440 165"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-full h-24 sm:h-32 md:h-40 preserve-3d"
+        preserveAspectRatio="none"
+      >
+        <defs>
+          <linearGradient id="templeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#C98A2E" stopOpacity="0.78" />
+            <stop offset="100%" stopColor="#9E6214" stopOpacity="0.95" />
+          </linearGradient>
+        </defs>
+
+        {/* Kathmandu / Pashupatinath Pagoda Temple Silhouettes (Right Side) */}
+        <g fill="url(#templeGrad)">
+          {/* Left Stupa / Shrine */}
+          <path d="M 945 128 L 975 104 L 1005 128 Z" />
+          <rect x="972" y="95" width="6" height="10" />
+          <rect x="955" y="128" width="40" height="22" />
+
+          {/* Small Middle Temple */}
+          <path d="M 1020 122 L 1052 100 L 1084 122 Z" />
+          <path d="M 1028 106 L 1052 88 L 1076 106 Z" />
+          <rect x="1050" y="79" width="4" height="10" />
+          <rect x="1032" y="122" width="40" height="26" />
+
+          {/* Tall Multi-Tiered Pagoda Temple */}
+          <rect x="1152" y="26" width="5" height="14" />
+          <polygon points="1154.5,18 1150,27 1159,27" />
+          {/* Top Roof Tier */}
+          <path d="M 1122 54 L 1154.5 34 L 1187 54 Z" />
+          <rect x="1134" y="54" width="41" height="12" />
+          {/* Middle Roof Tier */}
+          <path d="M 1110 80 L 1154.5 58 L 1199 80 Z" />
+          <rect x="1126" y="80" width="57" height="16" />
+          {/* Lower Roof Tier */}
+          <path d="M 1098 108 L 1154.5 86 L 1211 108 Z" />
+          <rect x="1116" y="108" width="77" height="35" />
+
+          {/* Far Right Shikhara Spire */}
+          <path d="M 1235 120 Q 1255 68 1265 46 Q 1275 68 1295 120 Z" />
+          <rect x="1240" y="120" width="50" height="28" />
+        </g>
+
+        {/* Gold Rim Curve */}
+        <path
+          d="M 0 112 C 260 62, 540 128, 860 132 C 1120 136, 1300 118, 1440 94 L 1440 165 L 0 165 Z"
+          fill="#D99B26"
+        />
+
+        {/* Deep Maroon Main Footer Wave */}
+        <path
+          d="M 0 118 C 260 68, 540 134, 860 138 C 1120 142, 1300 124, 1440 100 L 1440 165 L 0 165 Z"
+          fill="#4A0E0E"
+        />
+      </svg>
+    </div>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer id="contact" className="relative mt-4">
+      {/* Temple Wave Transition */}
+      <ScenicSkylineDivider />
+
+      {/* Main Maroon Footer Container */}
+      <div className="bg-[#4A0E0E] text-[#FDF8F0] pt-4 pb-7">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-0 items-center">
+            {/* Column 1: Brand Lockup */}
+            <div className="flex items-center justify-center md:justify-end md:pr-10 gap-3.5">
+              <FooterDiamondLogo className="w-14 h-14 sm:w-16 sm:h-16 shrink-0" />
+              <div>
+                <h2
+                  className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-tight"
+                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                >
+                  D Square Jewellers
+                </h2>
+                <p
+                  className="mt-1 text-[11px] sm:text-xs font-medium uppercase tracking-[0.22em] text-[#E8D5B7]"
+                  style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                >
+                  GOLD <span className="text-[#E5A93B]">|</span> SILVER{" "}
+                  <span className="text-[#E5A93B]">|</span> DIAMONDS
+                </p>
+              </div>
+            </div>
+
+            {/* Column 2: Market Update Info & Contact Details */}
+            <div className="md:border-l md:border-[#D99B26]/60 md:pl-10 flex justify-center md:justify-start">
+              <ul
+                className="space-y-3 text-xs sm:text-sm text-[#FDF8F0]/95 max-w-sm"
+                style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+              >
+                {/* Refresh / Update Schedule */}
+                <li className="flex items-start gap-3">
+                  <svg
+                    className="w-4 h-4 sm:w-5 sm:h-5 text-[#E5A93B] shrink-0 mt-0.5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                    <path d="M3 3v5h5" />
+                    <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                    <path d="M16 16h5v5" />
+                  </svg>
+                  <span className="leading-snug">
+                    Rates update once every morning based on daily market
+                    openings.
+                  </span>
+                </li>
+
+                {/* Location */}
+                <li className="flex items-center gap-3">
+                  <svg
+                    className="w-4 h-4 sm:w-5 sm:h-5 text-[#E5A93B] shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
+                  </svg>
+                  <span>Kirtipur, Kathmandu</span>
+                </li>
+
+                {/* Phone Numbers */}
+                <li className="flex items-center gap-3">
+                  <svg
+                    className="w-4 h-4 sm:w-5 sm:h-5 text-[#E5A93B] shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z" />
+                  </svg>
+                  <div className="flex flex-wrap items-center gap-x-2">
+                    <a
+                      href="tel:+9779851132038"
+                      className="hover:text-[#E5A93B] transition-colors"
+                    >
+                      9851132038
+                    </a>
+                    <span className="text-[#E5A93B]">|</span>
+                    <a
+                      href="tel:+9779869222022"
+                      className="hover:text-[#E5A93B] transition-colors"
+                    >
+                      9869222022
+                    </a>
+                  </div>
+                </li>
+
+                {/* Email */}
+                <li className="flex items-center gap-3">
+                  <svg
+                    className="w-4 h-4 sm:w-5 sm:h-5 text-[#E5A93B] shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+                  </svg>
+                  <a
+                    href="mailto:dsquarejewellers2075@gmail.com"
+                    className="hover:text-[#E5A93B] transition-colors break-all"
+                  >
+                    dsquarejewellers2075@gmail.com
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Bottom Copyright Bar */}
+          <div className="mt-7 pt-5 border-t border-[#D99B26]/60">
+            <p
+              className="text-center text-xs sm:text-sm text-[#FDF8F0]/90"
+              style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+            >
+              © 2026 D Square Jewellers. All Rights Reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
