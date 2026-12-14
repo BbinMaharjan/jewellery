@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Jeweller Rate Management - Premium Rates",
-  description: "Today's gold and silver rates in Nepal",
+  title: "D Square Jewellers",
+  description: "Today's gold and silver rates.",
 };
 
 import { QueryProvider } from "@/components/providers/query-provider";
