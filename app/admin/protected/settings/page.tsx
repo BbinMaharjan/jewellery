@@ -57,7 +57,7 @@ export default function AdminSettings() {
 
   const handleSave = async () => {
     try {
-      const response = await fetch("/api/admin/settings", {
+      const response = await fetch("/api/settings", {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
