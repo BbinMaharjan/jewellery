@@ -1,9 +1,9 @@
 /**
  * Converts a Gregorian date to Nepali (Bikram Samvat) date.
- * 
+ *
  * The Bikram Samvat calendar is approximately 57 years ahead of the Gregorian calendar,
  * with Nepali New Year (1st Baishakh) typically falling on April 13-14.
- * 
+ *
  * Nepali month boundaries (approximate):
  * 1. Baishakh: April 13 - May 13
  * 2. Jyeshtha: May 14 - June 13
@@ -17,7 +17,7 @@
  * 10. Magh: January 15 - February 13
  * 11. Falgun: February 14 - March 14
  * 12. Chaitra: March 15 - April 12
- * 
+ *
  * Nepali digits: ०१२३४५६७८�
  */
 
@@ -74,7 +74,7 @@ export function gregorianToNepali(gregorianDate: Date): NepaliDate {
   // Logic:
   // - If Gregorian date is before April 13, we're in the last month of the previous Nepali year
   // - If Gregorian date is on or after April 13, we're in the current Nepali year
-  
+
   let nepaliYear: number;
   let nepaliMonth: number;
   let nepaliDay: number;
@@ -96,15 +96,15 @@ export function gregorianToNepali(gregorianDate: Date): NepaliDate {
       1: 12, // Jan -> Poush/Chaitra
       2: 12, // Feb -> Poush/Chaitra
       3: 11, // Mar -> Falgun
-      4: 1,    // Apr -> Baishakh
-      5: 2,    // May -> Jyeshtha
-      6: 3,    // Jun -> Ashad
-      7: 4,    // Jul -> Sawan
-      8: 5,    // Aug -> Bhadra
-      9: 6,    // Sep -> Ashwin
-      10: 7,   // Oct -> Kartik
-      11: 8,   // Nov -> Mangsir
-      12: 8,   // Dec -> Mangsir (first ~15 days) or Poush (last ~17 days)
+      4: 1, // Apr -> Baishakh
+      5: 2, // May -> Jyeshtha
+      6: 3, // Jun -> Ashad
+      7: 4, // Jul -> Sawan
+      8: 5, // Aug -> Bhadra
+      9: 6, // Sep -> Ashwin
+      10: 7, // Oct -> Kartik
+      11: 8, // Nov -> Mangsir
+      12: 8, // Dec -> Mangsir (first ~15 days) or Poush (last ~17 days)
     };
 
     nepaliMonth = monthMap[month];
@@ -137,6 +137,17 @@ export function gregorianToNepali(gregorianDate: Date): NepaliDate {
     monthName: NEPALI_MONTHS[nepaliMonth - 1] || "",
   };
 }
+
+// Nepali weekdays (starting from Monday)
+export const NEPALI_WEEKDAYS = [
+  "आइतबार",
+  "सोमबार",
+  "मंगलबार",
+  "बुधबार",
+  "बिहीबार",
+  "शुक्रबार",
+  "शनिबार",
+] as const;
 
 /**
  * Formats a Nepali date into a display string like "२९ मंसिर २०८३"
