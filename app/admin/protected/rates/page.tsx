@@ -232,7 +232,7 @@ export default function AdminRates() {
                     <Button
                       size="small"
                       style={{ width: "80px" }}
-                      onClick={() => console.log("Edit", record._id)}
+                      onClick={() => router.push("/admin/rates/new")}
                     >
                       Edit
                     </Button>
