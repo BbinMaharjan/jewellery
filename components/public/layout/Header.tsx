@@ -74,10 +74,7 @@ export function Header() {
           <div className="flex-1 max-w-[80px] sm:max-w-[160px] lg:max-w-[260px] h-[1px] bg-gradient-to-r from-transparent via-[#D99B26] to-[#D99B26]" />
 
           {/* Brand Lockup */}
-          <a
-            href="#home"
-            className="flex items-center gap-3 sm:gap-4 group focus:outline-none shrink-0"
-          >
+          <div className="flex items-center gap-3 sm:gap-4 group focus:outline-none shrink-0">
             <DiamondRingLogo className="w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 shrink-0 transition-transform duration-300 group-hover:scale-105" />
 
             <div className="text-left sm:text-center">
@@ -96,7 +93,7 @@ export function Header() {
                 DIAMONDS
               </p>
             </div>
-          </a>
+          </div>
 
           {/* Right Horizontal Gold Line */}
           <div className="flex-1 max-w-[80px] sm:max-w-[160px] lg:max-w-[260px] h-[1px] bg-gradient-to-l from-transparent via-[#D99B26] to-[#D99B26]" />
