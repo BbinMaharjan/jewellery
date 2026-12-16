@@ -1,5 +1,5 @@
 /**
- * Database Seeding Script for Jewellery Rate Management System
+ * Database Seeding Script for Jewellers Rate Management System
  * 
  * Run with: npx ts-node --transpile-only lib/dbSeed.ts
  * Or: npm run seed (once script is added to package.json)
@@ -26,7 +26,7 @@ async function connectDB() {
     return;
   }
 
-  await mongoose.connect(process.env.MONGODB_URI || "mongodb://localhost:27017/jeweller_shop");
+  await mongoose.connect(process.env.MONGODB_URI!);
   console.log("Connected to MongoDB");
 }
 
@@ -34,7 +34,7 @@ async function connectDB() {
 async function seedAdmin() {
   try {
     // Check if admin already exists
-    const existingAdmin = await Admin.findOne({ email: "admin@jewellery.com" });
+    const existingAdmin = await Admin.findOne({ email: "admin@Jewellers.com" });
 
     if (existingAdmin) {
       console.log("Admin already exists, skipping seed.");
@@ -44,7 +44,7 @@ async function seedAdmin() {
     // Create the initial admin
     const adminData = {
       name: "System Administrator",
-      email: "admin@jewellery.com",
+      email: "admin@Jewellers.com",
       password: "admin123", // This will be hashed by the pre-save hook
       role: "admin",
       isActive: true,
@@ -54,7 +54,7 @@ async function seedAdmin() {
     await admin.save();
 
     console.log("Initial admin created successfully:");
-    console.log("  Email: admin@jewellery.com");
+    console.log("  Email: admin@Jewellers.com");
     console.log("  Password: admin123");
     console.log("  Please change the password after first login.");
   } catch (error) {
@@ -76,7 +76,7 @@ async function seedShopSettings() {
 
     // Create default shop settings
     const settingsData = {
-      shopName: "Premium Jewellery Shop",
+      shopName: "Premium Jewellers Shop",
       address: "Kathmandu, Nepal",
       phone: "+977-1-1234567",
     };

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed": "MONGODB_URI=$(grep -o 'MONGODB_URI=[^ ]*' .env.local | cut -d= -f2) npx ts-node --transpile-only lib/dbSeed.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.13",
