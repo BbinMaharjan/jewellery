@@ -1,8 +1,9 @@
 @import "tailwindcss";
+@import "antd/dist/antd.css";
 
 :root {
   --background: #ffffff;
-  --foreground: #eeeaea;
+  --foreground: #0e0d0d;
 }
 
 @theme inline {
@@ -15,7 +16,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #e6e0e0;
-    --foreground: #ededed;
+    --foreground: #0f0f0f;
   }
 }
 

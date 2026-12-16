@@ -56,13 +56,6 @@ export default function AdminLoginForm() {
           </p>
         </div>
 
-        <div className="mb-6">
-          <h2 className="text-lg font-bold text-[#4A0E0E]">Admin Login</h2>
-          <p className="text-xs text-neutral-500 mt-0.5">
-            Sign in to update daily gold and silver rates.
-          </p>
-        </div>
-
         {error && (
           <Alert
             message={error}

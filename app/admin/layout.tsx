@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AdminLoginPage from "./login/page";
 
 export const metadata: Metadata = {
   title: "D Square Jewellers Admin Dashboard",
@@ -6,5 +7,9 @@ export const metadata: Metadata = {
 };
 
 export default function AdminLayout() {
-  return <div className="min-h-screen bg-background p-4" />;
+  return (
+    <div className="min-h-screen">
+      <AdminLoginPage />
+    </div>
+  );
 }
