@@ -7,8 +7,9 @@ import { DailyRate } from "../models/DailyRate";
 import { ShopSettings } from "../models/ShopSettings";
 import { getDateStrings } from "../utils/nepali-date";
 
-// Load .env.local first, then fall back to .env
-config({ path: ".env.local" });
+// .env.local wins over a shell MONGODB_URI (for example localhost).
+// .env only fills keys that are still missing.
+config({ path: ".env.local", override: true });
 config();
 
 const requiredEnv = ["ADMIN_EMAIL", "ADMIN_PASSWORD"] as const;

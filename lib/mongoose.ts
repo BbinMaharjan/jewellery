@@ -1,7 +1,10 @@
 import mongoose from "mongoose";
 
-const MONGODB_URI =
-  process.env.MONGODB_URI || "mongodb://localhost:27017/jewellers";
+const DEFAULT_MONGODB_URI = "mongodb://localhost:27017/jewellers";
+
+function getMongoUri() {
+  return process.env.MONGODB_URI || DEFAULT_MONGODB_URI;
+}
 
 interface MongooseCache {
   conn: typeof mongoose | null;
@@ -26,12 +29,10 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
     return cached.conn;
   }
 
-  if (!MONGODB_URI) {
-    throw new Error("Please define the MONGODB_URI environment variable");
-  }
+  const uri = getMongoUri();
 
   if (!cached.promise) {
-    cached.promise = mongoose.connect(MONGODB_URI, {
+    cached.promise = mongoose.connect(uri, {
       bufferCommands: false,
     });
   }
