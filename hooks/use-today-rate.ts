@@ -37,10 +37,10 @@ export function useTodayRate() {
               perTola: data.data.gold24K_perTola,
               per10Gram: data.data.gold24K_per10Gram,
             },
-            gold22K: {
-              perTola: data.data.gold22K_perTola,
-              per10Gram: data.data.gold22K_per10Gram,
-            },
+          },
+          gold22K: {
+            perTola: 0,
+            per10Gram: 0,
           },
         },
         silverRates: {
