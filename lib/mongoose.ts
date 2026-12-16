@@ -1,14 +1,27 @@
 import mongoose from "mongoose";
 
-const MONGODB_URI = process.env.MONGODB_URI || "mongodb://localhost:27017/jewellers";
+const MONGODB_URI =
+  process.env.MONGODB_URI || "mongodb://localhost:27017/jewellers";
 
-let cached = (global as any).mongoose;
-
-if (!cached) {
-  cached = (global as any).mongoose = { conn: null, promise: null };
+interface MongooseCache {
+  conn: typeof mongoose | null;
+  promise: Promise<typeof mongoose> | null;
 }
 
-export const connectToDatabase = async () => {
+const globalForMongoose = globalThis as unknown as {
+  mongooseCache?: MongooseCache;
+};
+
+const cached: MongooseCache = globalForMongoose.mongooseCache ?? {
+  conn: null,
+  promise: null,
+};
+
+if (!globalForMongoose.mongooseCache) {
+  globalForMongoose.mongooseCache = cached;
+}
+
+export async function connectToDatabase(): Promise<typeof mongoose> {
   if (cached.conn) {
     return cached.conn;
   }
@@ -17,15 +30,22 @@ export const connectToDatabase = async () => {
     throw new Error("Please define the MONGODB_URI environment variable");
   }
 
-  cached.promise = cached.promise || mongoose.connect(MONGODB_URI, {
-    dbName: "jewellers",
-    bufferCommands: 0,
-  });
+  if (!cached.promise) {
+    cached.promise = mongoose.connect(MONGODB_URI, {
+      bufferCommands: false,
+    });
+  }
 
-  cached.conn = await cached.promise;
+  try {
+    cached.conn = await cached.promise;
+  } catch (error) {
+    cached.promise = null;
+    throw error;
+  }
 
   return cached.conn;
-};
+}
 
-// Export mongoose for direct use if needed
+export const connectDB = connectToDatabase;
 export { mongoose };
+export default connectToDatabase;

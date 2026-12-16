@@ -1,64 +1,58 @@
-import "./mongoose";
-
+import { config } from "dotenv";
+import mongoose from "mongoose";
+import bcrypt from "bcryptjs";
+import { connectDB } from "../lib/mongoose";
 import { Admin } from "../models/Admin";
 import { DailyRate } from "../models/DailyRate";
 import { ShopSettings } from "../models/ShopSettings";
-import bcrypt from "bcryptjs";
-import { config } from "dotenv";
+import { getDateStrings } from "../utils/nepali-date";
 
-// Load environment variables
+// Load .env.local first, then fall back to .env
+config({ path: ".env.local" });
 config();
 
-// Required env vars for admin seed
-const requiredEnv = ["ADMIN_EMAIL", "ADMIN_PASSWORD"];
-const missingEnv = requiredEnv.filter((key) => !process.env[key]);
+const requiredEnv = ["ADMIN_EMAIL", "ADMIN_PASSWORD"] as const;
+const missingEnv = requiredEnv.filter((key) => !process.env[key]?.trim());
 
 if (missingEnv.length > 0) {
   console.error(
-    `Missing required environment variables: ${missingEnv.join(", ")}`
+    `Missing required environment variables: ${missingEnv.join(", ")}`,
   );
-  console.error(
-    "Please set ADMIN_EMAIL and ADMIN_PASSWORD in .env.local"
-  );
+  console.error("Please set ADMIN_EMAIL and ADMIN_PASSWORD in .env.local");
   process.exit(1);
 }
 
-async function seedAdmin() {
-  const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env;
+async function seed() {
+  await connectDB();
 
-  // Check if admin already exists
-  const existingAdmin = await Admin.findOne({ email: ADMIN_EMAIL });
+  const email = process.env.ADMIN_EMAIL!.toLowerCase().trim();
+  const rawPassword = process.env.ADMIN_PASSWORD!;
 
+  // 1. Seed Admin user if not already present
+  const existingAdmin = await Admin.findOne({ email });
   if (existingAdmin) {
-    console.log("Admin user already exists. Skipping creation.");
-    return;
+    console.log(`Admin user already exists (${email}). Skipping creation.`);
+  } else {
+    const passwordHash = await bcrypt.hash(rawPassword, 12);
+    const admin = new Admin({
+      name: "Super Admin",
+      email,
+      passwordHash,
+      isActive: true,
+      role: "admin",
+    });
+    await admin.save();
+    console.log(`Admin user created: ${email}`);
   }
 
-  // Hash the password
-  const saltRounds = 10;
-  const passwordHash = await bcrypt.hash(ADMIN_PASSWORD, saltRounds);
-
-  // Create the admin user
-  const admin = new Admin({
-    name: "Super Admin",
-    email: ADMIN_EMAIL,
-    passwordHash,
-    isActive: true,
-    role: "admin",
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  });
-
-  await admin.save();
-  console.log(`Admin user created: ${ADMIN_EMAIL}`);
-
-  // Also create initial shop settings if not exists
+  // 2. Seed default ShopSettings if not already present
   const existingSettings = await ShopSettings.findOne();
   if (!existingSettings) {
     const defaultSettings = new ShopSettings({
       shopName: "D Square Jewellers",
       tagline: "GOLD | SILVER | DIAMONDS",
-      updateNotice: "Rates update once every morning based on daily market openings.",
+      updateNotice:
+        "Rates update once every morning based on daily market openings.",
       address: "Kirtipur, Kathmandu",
       phones: "9851132038 | 9869222022",
       email: "dsquarejewellers2075@gmail.com",
@@ -67,13 +61,14 @@ async function seedAdmin() {
     console.log("Default shop settings created.");
   }
 
-  // Also create a sample daily rate if not exists
+  // 3. Seed sample DailyRate if not already present
   const existingRate = await DailyRate.findOne();
   if (!existingRate) {
     const today = new Date();
     const dateStrings = getDateStrings(today);
     const englishDay = today.toLocaleDateString("en-US", {
       weekday: "long",
+      timeZone: "Asia/Kathmandu",
     });
 
     const sampleRate = new DailyRate({
@@ -94,9 +89,13 @@ async function seedAdmin() {
   }
 }
 
-seedAdmin().then(() => {
-  process.exit(0);
-}).catch((error) => {
-  console.error("Error seeding admin:", error);
-  process.exit(1);
-});
+seed()
+  .then(async () => {
+    await mongoose.connection.close();
+    process.exit(0);
+  })
+  .catch(async (error) => {
+    console.error("Error seeding database:", error);
+    await mongoose.connection.close().catch(() => {});
+    process.exit(1);
+  });
