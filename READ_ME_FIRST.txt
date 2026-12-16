@@ -18,7 +18,7 @@ TECHNOLOGY STACK:
 KEY FEATURES IMPLEMENTED:
 
 1. PUBLIC WEBSITE (/):
-   - Homepage with elegant jewellery-themed design
+   - Homepage with elegant jewellers-themed design
    - Hero section with "Today's Gold & Silver Rates"
    - Today's gold rate table (24K/22K per Tola & 10 Gram)
    - Today's silver rate table (per Tola & 10 Gram)
@@ -127,7 +127,7 @@ DEPENDENCIES INSTALLED:
 - tailwindcss@4.3.3, typescript@5
 
 DEFAULT ADMIN CREDENTIALS:
-- Email: admin@jewellery.com
+- Email: admin@jewellers.com
 - Password: admin123
 - Please change password after first login
 

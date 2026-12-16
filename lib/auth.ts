@@ -32,7 +32,7 @@ export const authOptions = {
         email: {
           label: "Email",
           type: "email",
-          placeholder: "admin@jewellery.com",
+          placeholder: "admin@jewellers.com",
         },
         password: {
           label: "Password",
@@ -46,8 +46,7 @@ export const authOptions = {
 
         // Connect to database and find admin
         const admin = (await import("../models/Admin")).default.findOne(
-          { email: credentials.email },
-          "+password"
+          { email: credentials.email }
         ) as IAdmin | null;
 
         if (!admin) {
@@ -123,7 +122,7 @@ export const authOptions = {
   },
 
   // Secret for JWT signing - required
-  secret: process.env.NEXTAUTH_SECRET || "jewellery-shop-admin-secret-key-change-in-production",
+  secret: process.env.NEXTAUTH_SECRET || "jewellers-shop-admin-secret-key-change-in-production",
 
   // Debug mode
   debug: process.env.NODE_ENV === "development",

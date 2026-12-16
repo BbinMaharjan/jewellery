@@ -14,13 +14,13 @@ async function runSeed() {
     name: String, email: String, password: String, role: String, isActive: Boolean
   }));
   
-  const existingAdmin = await Admin.findOne({ email: "admin@jewellery.com" });
+  const existingAdmin = await Admin.findOne({ email: "admin@jewellers.com" });
   console.log("Existing admin:", existingAdmin ? "yes" : "no");
   
   if (!existingAdmin) {
     const adminData = {
       name: "System Administrator",
-      email: "admin@jewellery.com",
+      email: "admin@jewellers.com",
       password: "admin123",
       role: "admin",
       isActive: true,

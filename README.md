@@ -12,7 +12,7 @@
 
 # Jewellery Rate Management System
 
-A full-stack web application for a jewellery shop in **Nepal** to publish its **daily gold and silver rates**. Customers see the latest published prices on a clean, responsive website, and shop administrators log in to a private dashboard to add, edit, publish and manage those rates.
+A full-stack web application for a jewellers shop in **Nepal** to publish its **daily gold and silver rates**. Customers see the latest published prices on a clean, responsive website, and shop administrators log in to a private dashboard to add, edit, publish and manage those rates.
 
 Rates are entered manually by the administrator and stored in MongoDB. The public site always shows the **most recent published** rate.
 
@@ -110,8 +110,8 @@ The public site and the admin dashboard are served by the same Next.js App Route
 ### Installation
 
 ```bash
-git clone https://github.com/BbinMaharjan/jewellery.git
-cd jewellery
+git clone https://github.com/BbinMaharjan/jewellers.git
+cd jewellers
 npm install
 ```
 
@@ -136,7 +136,7 @@ Default seeded credentials:
 
 | Email                 | Password   |
 | --------------------- | ---------- |
-| `admin@jewellery.com` | `admin123` |
+| `admin@jewellers.com` | `admin123` |
 
 > Change this password immediately after the first login.
 

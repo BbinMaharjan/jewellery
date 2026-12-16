@@ -13,7 +13,7 @@ mongoose.connect(uri).then(() => {
     name: String, email: String, password: String, role: String, isActive: Boolean
   }));
   
-  Admin.findOne({ email: "admin@jewellery.com" }).then(admin => {
+  Admin.findOne({ email: "admin@jewellers.com" }).then(admin => {
     console.log("Admin found:", admin ? "yes" : "no");
     if (admin) {
       console.log("Admin email:", admin.email);

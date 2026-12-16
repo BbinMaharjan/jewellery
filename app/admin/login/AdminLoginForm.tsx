@@ -84,7 +84,7 @@ export default function AdminLoginForm() {
             <Input
               size="large"
               type="email"
-              placeholder="admin@jewellery.com"
+              placeholder="admin@jewellers.com"
               autoComplete="email"
             />
           </Form.Item>

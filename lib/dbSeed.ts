@@ -34,9 +34,16 @@ async function connectDB() {
 async function seedAdmin() {
   try {
     // Check if admin already exists
-    const existingAdmin = await Admin.findOne({ email: "admin@Jewellers.com" });
+    const existingAdmin = await Admin.findOne({ email: "admin@jewellers.com" });
 
     if (existingAdmin) {
+      // If admin exists but has old 'password' field (no passwordHash), migrate it
+      if (!existingAdmin.passwordHash && existingAdmin.password) {
+        existingAdmin.passwordHash = existingAdmin.password;
+        existingAdmin.password = undefined; // Remove old field
+        await existingAdmin.save();
+        console.log("Admin password migrated to passwordHash format.");
+      }
       console.log("Admin already exists, skipping seed.");
       return;
     }
@@ -44,8 +51,8 @@ async function seedAdmin() {
     // Create the initial admin
     const adminData = {
       name: "System Administrator",
-      email: "admin@Jewellers.com",
-      password: "admin123", // This will be hashed by the pre-save hook
+      email: "admin@jewellers.com",
+      passwordHash: "admin123", // This will be hashed by the pre-save hook
       role: "admin",
       isActive: true,
     };
@@ -54,8 +61,7 @@ async function seedAdmin() {
     await admin.save();
 
     console.log("Initial admin created successfully:");
-    console.log("  Email: admin@Jewellers.com");
-    console.log("  Password: admin123");
+    console.log("  Email: admin@jewellers.com");
     console.log("  Please change the password after first login.");
   } catch (error) {
     console.error("Error seeding admin:", error);
