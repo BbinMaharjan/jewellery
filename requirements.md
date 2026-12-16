@@ -3,7 +3,7 @@
 
 **Project Name:** D Square Jewellers – Admin Portal & Rate Backend  
 **Project Type:** Next.js Admin Portal + Mongoose Backend (Integrating Existing Landing Page)  
-**Version:** 1.1 (Updated to match existing Landing Page UI)  
+**Version:** 1.2 (Updated with Dashboard Component Design)  
 **Target Market:** Nepal (Kirtipur, Kathmandu)  
 **Currency Display Format:** `NRs. XX,XXX` (Nepalese Rupee)  
 **Timezone:** Asia/Kathmandu (UTC+05:45)
@@ -51,6 +51,7 @@ Do **NOT** implement:
 | Auth.js (NextAuth v5) | Admin credentials authentication & JWT/HTTP-only cookie sessions |
 | React Hook Form + Zod | Client and server validation |
 | Lucide React | Admin icons |
+| Ant Design | Admin portal UI components for dashboard, login, rates, and settings pages |
 
 ---
 
@@ -73,16 +74,23 @@ All `/admin/*` routes (except `/admin/login`) and `/api/admin/*` routes must be 
 
 ### 3.2 Admin Dashboard
 - **Route:** `/admin/dashboard` (also alias `/admin` -> redirect to `/admin/dashboard`)
-- **Summary Cards (matching landing page cards):**
-  1. **Gold 24K (Per Tola):** Latest published `NRs. XX,XXX`
-  2. **Gold 24K (Per 10 Grams):** Latest published `NRs. XX,XXX`
-  3. **Silver (Per Tola):** Latest published `NRs. X,XXX`
-  4. **Silver (Per 10 Grams):** Latest published `NRs. X,XXX`
-- **Status Banner & Quick Actions:**
-  - Display currently live AD date (`December 16, 2026`), BS date (`३१ मंसिर २०८३`), and last updated timestamp in `Asia/Kathmandu`.
-  - Primary CTA button: **"+ Add / Update Today's Rate"** (`/admin/rates/new`).
-  - Link to view live landing page (`/`) in a new tab.
-  - Recent 7–10 rate entries table with quick Edit / Publish / Unpublish actions.
+- **Dashboard Component Design:**
+  - **Summary Cards:** The dashboard displays four summary cards showing the latest published Gold 24K and Silver rates:
+    1. **Gold 24K (Per Tola):** Latest published `NRs. XX,XXX` (fetched from the most recent published `DailyRate` document)
+    2. **Gold 24K (Per 10 Grams):** Latest published `NRs. XX,XXX` (fetched from the most recent published `DailyRate` document)
+    3. **Silver (Per Tola):** Latest published `NRs. X,XXX` (fetched from the most recent published `DailyRate` document)
+    4. **Silver (Per 10 Grams):** Latest published `NRs. X,XXX` (fetched from the most recent published `DailyRate` document)
+  - **Data Source:** Rates are fetched server-side from `/api/admin/rates` and filtered for `status: "published"`, sorted by `rateKey` descending. If no published rate exists, default hardcoded values are shown as fallback.
+  - **Status Banner & Quick Actions:**
+    - Display currently live AD date and BS date (`३१ मंसिर २०८३`), with last updated timestamp in `Asia/Kathmandu`.
+    - Primary CTA button: **"+ Add / Update Today's Rate"** (`/admin/rates/new`).
+    - Link to view live landing page (`/`) in a new tab.
+    - Recent 7–10 rate entries table with quick Edit / Publish / Unpublish actions.
+  - **Component Behavior:**
+    - Cards dynamically update when a new rate is published.
+    - Fallback to default values (`196200`, `168500`, `2150`, `1842`) when no published rate is found in the database.
+    - Rate values are formatted in Nepalese format `NRs. XX,XXX` using `en-NP` locale.
+    - Ant Design (antd v6.7.3) components used for: Card (rate summary cards), Button (action buttons), Form, Input, Select, and Table components for consistent UI design across all admin pages.
 
 ### 3.3 Daily Rate Management (List)
 - **Route:** `/admin/rates`

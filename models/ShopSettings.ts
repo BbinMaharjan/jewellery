@@ -1,92 +1,45 @@
-import mongoose, { Schema, Document } from "mongoose";
+import mongoose, { Model, Schema, Types } from "mongoose";
 
-export interface IShopSettings extends Document {
+export interface IShopSettings {
+  _id: Types.ObjectId;
   shopName: string;
-  logo?: string;
+  tagline: string;
+  updateNotice: string;
   address: string;
-  phone: string;
-  email?: string;
-  facebookUrl?: string;
-  instagramUrl?: string;
-  googleMapsUrl?: string;
-  aboutDescription?: string;
+  phones: string;
+  email: string;
+  createdAt: Date;
   updatedAt: Date;
 }
 
-// Singleton pattern: ensure only one document exists
-// We use a fixed _id to enforce single document
-const ShopSettingsSchema: Schema = new Schema(
+export type ShopSettingsModel = Model<IShopSettings>;
+
+const ShopSettingsSchema = new Schema<IShopSettings, ShopSettingsModel>(
   {
-    shopName: {
+    shopName: { type: String, trim: true, default: "D Square Jewellers" },
+    tagline: { type: String, trim: true, default: "GOLD | SILVER | DIAMONDS" },
+    updateNotice: {
       type: String,
-      required: [true, "Shop name is required"],
       trim: true,
+      default:
+        "Rates update once every morning based on daily market openings.",
     },
-    logo: {
-      type: String,
-      default: "",
-    },
-    address: {
-      type: String,
-      required: [true, "Shop address is required"],
-      trim: true,
-    },
-    phone: {
-      type: String,
-      required: [true, "Shop phone is required"],
-      trim: true,
-    },
+    address: { type: String, trim: true, default: "Kirtipur, Kathmandu" },
+    phones: { type: String, trim: true, default: "9851132038 | 9869222022" },
     email: {
       type: String,
       trim: true,
-    },
-    facebookUrl: {
-      type: String,
-      default: "",
-    },
-    instagramUrl: {
-      type: String,
-      default: "",
-    },
-    googleMapsUrl: {
-      type: String,
-      default: "",
-    },
-    aboutDescription: {
-      type: String,
-      default: "",
-    },
-    updatedAt: {
-      type: Date,
-      default: Date.now,
+      default: "dsquarejewellers2075@gmail.com",
     },
   },
-  {
-    timestamps: true,
-    _id: false, // We'll manage _id manually for singleton
-  }
+  { timestamps: true },
 );
 
-// Pre-save to ensure updatedAt is set
-ShopSettingsSchema.pre("save", function (next) {
-  this.updatedAt = new Date();
-  next();
-});
+export const ShopSettings: ShopSettingsModel =
+  (mongoose.models.ShopSettings as ShopSettingsModel) ||
+  mongoose.model<IShopSettings, ShopSettingsModel>(
+    "ShopSettings",
+    ShopSettingsSchema,
+  );
 
-// Static method to get the single settings document
-ShopSettingsSchema.statics.getSingleton = async function () {
-  let settings = await this.findOne();
-  
-  if (!settings) {
-    // Create default settings if none exist
-    settings = await this.create({
-      shopName: "Jewellery Shop",
-      address: "",
-      phone: "",
-    });
-  }
-  
-  return settings;
-};
-
-export default mongoose.model<IShopSettings>("ShopSettings", ShopSettingsSchema);
+export default ShopSettings;

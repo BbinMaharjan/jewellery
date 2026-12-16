@@ -1,47 +1,62 @@
 import { NextResponse } from "next/server";
-import mongoose from "mongoose";
-import DailyRate from "@/models/DailyRate";
+import { connectToDatabase } from "@/lib/mongoose";
+import { DailyRate } from "@/models/DailyRate";
 
-// GET /api/rates/today - Get latest published rates
 export async function GET() {
   try {
-    await mongoose.connect(process.env.MONGODB_URI || "mongodb://localhost:27017/jeweller_shop");
+    await connectToDatabase();
+    const today = new Date();
+    today.setHours(0, 0, 0, 0); // Midnight of today
 
-    // Find the latest published rate - the record with the latest effective date where status is published
-    const latestRate = await DailyRate.findOne({
+    // Find the most recent published rate for today or the latest published
+    const rate = await DailyRate.findOne({
       status: "published",
-    })
-      .sort({ date: -1 })
-      .lean();
+      // Check if rateKey is today (same date, ignoring time)
+      rateKey: {
+        gte: today,
+        lt: new Date(today.getTime() + 24 * 60 * 60 * 1000),
+      },
+    });
 
-    if (!latestRate) {
+    if (!rate) {
+      // Return default/hardcoded values if no published rate found
       return NextResponse.json({
-        success: true,
-        data: null,
-        message: "No published rates available",
+        data: {
+          gold24K_perTola: 196200,
+          gold24K_per10Gram: 168500,
+          silver_perTola: 2150,
+          silver_per10Gram: 1842,
+          rateKey: today,
+          status: "default",
+        },
+        fromDB: false,
       });
     }
 
     return NextResponse.json({
-      success: true,
       data: {
-        date: latestRate.date,
-        gold24K_perTola: latestRate.gold.gold24K.perTola,
-        gold24K_per10Gram: latestRate.gold.gold24K.per10Gram,
-        gold22K_perTola: latestRate.gold.gold22K.perTola,
-        gold22K_per10Gram: latestRate.gold.gold22K.per10Gram,
-        silver_perTola: latestRate.silver.perTola,
-        silver_per10Gram: latestRate.silver.per10Gram,
-        status: latestRate.status,
+        gold24K_perTola: rate.gold24K_perTola,
+        gold24K_per10Gram: rate.gold24K_per10Gram,
+        silver_perTola: rate.silver_perTola,
+        silver_per10Gram: rate.silver_per10Gram,
+        rateKey: rate.rateKey,
+        status: rate.status,
       },
+      fromDB: true,
     });
-  } catch (error: any) {
-    console.error("Error fetching today's rates:", error);
-    return NextResponse.json(
-      { success: false, message: error.message },
-      { status: 500 }
-    );
-  } finally {
-    await mongoose.disconnect();
+  } catch (error) {
+    console.error("Error fetching today's rate:", error);
+    // Return default values on error
+    return NextResponse.json({
+      data: {
+        gold24K_perTola: 196200,
+        gold24K_per10Gram: 168500,
+        silver_perTola: 2150,
+        silver_per10Gram: 1842,
+        rateKey: new Date(),
+        status: "error",
+      },
+      fromDB: false,
+    });
   }
 }

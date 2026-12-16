@@ -1,7 +1,6 @@
-import mongoose, { Schema, Document, Model, Types } from "mongoose";
-import bcrypt from "bcryptjs";
+import mongoose, { Model, Schema, Types } from "mongoose";
 
-export interface IAdmin extends Document {
+export interface IAdmin {
   _id: Types.ObjectId;
   name: string;
   email: string;
@@ -12,66 +11,26 @@ export interface IAdmin extends Document {
   updatedAt: Date;
 }
 
-export interface IAdminMethods {
-  comparePassword(candidatePassword: string): Promise<boolean>;
-}
+export type AdminModel = Model<IAdmin>;
 
-export type AdminModel = Model<IAdmin, Record<string, never>, IAdminMethods>;
-
-const AdminSchema = new Schema<IAdmin, AdminModel, IAdminMethods>(
+const AdminSchema = new Schema<IAdmin, AdminModel>(
   {
-    name: {
-      type: String,
-      required: [true, "Admin name is required"],
-      trim: true,
-    },
+    name: { type: String, required: true, trim: true },
     email: {
       type: String,
-      required: [true, "Admin email is required"],
+      required: true,
       unique: true,
       lowercase: true,
       trim: true,
     },
-    passwordHash: {
-      type: String,
-      required: [true, "Admin password hash is required"],
-      minlength: [6, "Password must be at least 6 characters"],
-    },
-    role: {
-      type: String,
-      enum: ["admin"],
-      default: "admin",
-    },
-    isActive: {
-      type: Boolean,
-      default: true,
-    },
+    passwordHash: { type: String, required: true },
+    role: { type: String, enum: ["admin"], default: "admin" },
+    isActive: { type: Boolean, default: true },
   },
-  {
-    timestamps: true,
-  }
+  { timestamps: true },
 );
 
-// Hash password before saving (async middleware in Mongoose does not use next())
-AdminSchema.pre("save", async function () {
-  if (!this.isModified("passwordHash")) return;
-
-  // Prevent double-hashing if a bcrypt hash was already passed
-  if (/^\$2[aby]\$\d{2}\$/.test(this.passwordHash)) return;
-
-  const salt = await bcrypt.genSalt(12);
-  this.passwordHash = await bcrypt.hash(this.passwordHash, salt);
-});
-
-// Method to compare candidate password against stored hash
-AdminSchema.methods.comparePassword = async function (
-  candidatePassword: string
-): Promise<boolean> {
-  return bcrypt.compare(candidatePassword, this.passwordHash);
-};
-
-// Reuse compiled model in Next.js hot-reload environment
-const Admin =
+export const Admin: AdminModel =
   (mongoose.models.Admin as AdminModel) ||
   mongoose.model<IAdmin, AdminModel>("Admin", AdminSchema);
 
