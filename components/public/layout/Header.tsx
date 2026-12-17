@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useLandingData } from "../landing-data";
 
 function DiamondRingLogo({ className = "w-14 h-14" }: { className?: string }) {
   return (
@@ -66,6 +67,12 @@ function DiamondRingLogo({ className = "w-14 h-14" }: { className?: string }) {
 }
 
 export function Header() {
+  const { settings } = useLandingData();
+  const taglineParts = settings.tagline
+    .split("|")
+    .map((part) => part.trim())
+    .filter(Boolean);
+
   return (
     <header className="relative bg-gradient-to-b from-[#FDF8F0] to-[#FAF1E2] pt-5 pb-4 md:py-7">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -82,15 +89,25 @@ export function Header() {
                 className="text-lg sm:text-2xl md:text-[2.15rem] font-bold leading-tight tracking-tight text-[#4A0E0E]"
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
               >
-                D Square Jewellers
+                {settings.shopName}
               </h1>
               <p
                 className="mt-0.5 sm:mt-1 text-[9px] sm:text-xs md:text-[13px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.28em] text-[#4A0E0E]/85"
                 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
               >
-                GOLD <span className="mx-0.5 sm:mx-1 text-[#D99B26]">|</span>{" "}
-                SILVER <span className="mx-0.5 sm:mx-1 text-[#D99B26]">|</span>{" "}
-                DIAMONDS
+                {taglineParts.map((part, index) => (
+                  <React.Fragment key={`${part}-${index}`}>
+                    {index > 0 && (
+                      <>
+                        {" "}
+                        <span className="mx-0.5 sm:mx-1 text-[#D99B26]">
+                          |
+                        </span>{" "}
+                      </>
+                    )}
+                    {part}
+                  </React.Fragment>
+                ))}
               </p>
             </div>
           </div>

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { getDateStrings, NEPALI_WEEKDAYS } from "../../../utils/nepali-date";
+import { useLandingData } from "../landing-data";
 
 function CalendarGridIcon({ className = "w-7 h-7" }: { className?: string }) {
   return (
@@ -40,6 +41,8 @@ function splitDateAndDay(raw: string, fallbackDay: string) {
 }
 
 export function CalendarBar() {
+  const { rate } = useLandingData();
+
   // Initial state is deterministic so the page can be prerendered with
   // Cache Components. The current date is read after mount in the effect.
   const [today, setToday] = useState<{
@@ -68,12 +71,19 @@ export function CalendarBar() {
     return () => clearInterval(interval);
   }, []);
 
-  const english = today
-    ? splitDateAndDay(today.english, today.englishWeekday)
-    : { date: "", day: "" };
-  const nepali = today
-    ? splitDateAndDay(today.nepali, today.nepaliWeekday)
-    : { date: "", day: "" };
+  const stripOuterParens = (value: string) =>
+    value.trim().replace(/^\((.*)\)$/, "$1").trim();
+
+  // Prefer the dates attached to the latest published rate; fall back to the
+  // browser's current date while the API data is loading or unavailable.
+  const english = splitDateAndDay(
+    rate.adDateLabel || today?.english || "",
+    stripOuterParens(rate.adWeekday) || today?.englishWeekday || "",
+  );
+  const nepali = splitDateAndDay(
+    rate.bsDateLabel || today?.nepali || "",
+    stripOuterParens(rate.bsWeekday) || today?.nepaliWeekday || "",
+  );
 
   return (
     <section

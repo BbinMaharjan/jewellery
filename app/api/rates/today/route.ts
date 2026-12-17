@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/mongoose";
 import { DailyRate } from "@/models/DailyRate";
+import { getDateStrings, NEPALI_WEEKDAYS } from "@/utils/nepali-date";
 
 const DEFAULT_RATES = {
   gold24K_perTola: 196200,
@@ -8,6 +9,19 @@ const DEFAULT_RATES = {
   silver_perTola: 2150,
   silver_per10Gram: 1842,
 };
+
+function buildFallbackRate(date: Date, status: string) {
+  const dateStrings = getDateStrings(date);
+  return {
+    ...DEFAULT_RATES,
+    rateKey: date,
+    adDateLabel: dateStrings.english,
+    adWeekday: date.toLocaleDateString("en-US", { weekday: "long" }),
+    bsDateLabel: dateStrings.nepali,
+    bsWeekday: `(${NEPALI_WEEKDAYS[date.getDay()]})`,
+    status,
+  };
+}
 
 export async function GET() {
   try {
@@ -37,11 +51,7 @@ export async function GET() {
 
     if (!rate) {
       return NextResponse.json({
-        data: {
-          ...DEFAULT_RATES,
-          rateKey: startOfToday,
-          status: "default",
-        },
+        data: buildFallbackRate(startOfToday, "default"),
         fromDB: false,
       });
     }
@@ -54,7 +64,9 @@ export async function GET() {
         silver_per10Gram: rate.silver_per10Gram,
         rateKey: rate.rateKey,
         adDateLabel: rate.adDateLabel,
+        adWeekday: rate.adWeekday,
         bsDateLabel: rate.bsDateLabel,
+        bsWeekday: rate.bsWeekday,
         status: rate.status,
       },
       fromDB: true,
@@ -63,11 +75,7 @@ export async function GET() {
     console.error("Error fetching today's rate:", error);
     return NextResponse.json(
       {
-        data: {
-          ...DEFAULT_RATES,
-          rateKey: new Date(),
-          status: "error",
-        },
+        data: buildFallbackRate(new Date(), "error"),
         fromDB: false,
       },
       { status: 500 },

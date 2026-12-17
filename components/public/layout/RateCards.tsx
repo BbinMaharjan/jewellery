@@ -1,6 +1,11 @@
 "use client";
 
 import React from "react";
+import { useLandingData } from "../landing-data";
+
+function formatNrs(value: number): string {
+  return `NRs. ${value.toLocaleString("en-US")}`;
+}
 
 function BullionBarsIllustration({ variant }: { variant: "gold" | "silver" }) {
   const isGold = variant === "gold";
@@ -471,6 +476,8 @@ function BullionCard({ title, variant, tolaRate, tenGramRate }: RateCardProps) {
 }
 
 export function RateCards() {
+  const { rate } = useLandingData();
+
   return (
     <section
       id="rates"
@@ -482,15 +489,15 @@ export function RateCards() {
           <BullionCard
             title="Gold 24K"
             variant="gold"
-            tolaRate="NRs. 196,200"
-            tenGramRate="NRs. 168,500"
+            tolaRate={formatNrs(rate.gold24K_perTola)}
+            tenGramRate={formatNrs(rate.gold24K_per10Gram)}
           />
 
           <BullionCard
             title="Silver"
             variant="silver"
-            tolaRate="NRs. 2,150"
-            tenGramRate="NRs. 1,842"
+            tolaRate={formatNrs(rate.silver_perTola)}
+            tenGramRate={formatNrs(rate.silver_per10Gram)}
           />
         </div>
       </div>

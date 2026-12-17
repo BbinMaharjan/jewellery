@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useLandingData } from "../landing-data";
 
 function FooterDiamondLogo({
   className = "w-14 h-14",
@@ -124,7 +125,23 @@ function ScenicSkylineDivider() {
   );
 }
 
+function getTelHref(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  if (digits.length === 10) return `tel:+977${digits}`;
+  return `tel:${phone.replace(/[^\d+]/g, "")}`;
+}
+
 export function Footer() {
+  const { settings } = useLandingData();
+  const taglineParts = settings.tagline
+    .split("|")
+    .map((part) => part.trim())
+    .filter(Boolean);
+  const phoneNumbers = settings.phones
+    .split("|")
+    .map((phone) => phone.trim())
+    .filter(Boolean);
+
   return (
     <footer id="contact" className="relative mt-4">
       {/* Temple Wave Transition */}
@@ -142,14 +159,23 @@ export function Footer() {
                   className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-tight"
                   style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                 >
-                  D Square Jewellers
+                  {settings.shopName}
                 </h2>
                 <p
                   className="mt-1 text-[11px] sm:text-xs font-medium uppercase tracking-[0.22em] text-[#E8D5B7]"
                   style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                 >
-                  GOLD <span className="text-[#E5A93B]">|</span> SILVER{" "}
-                  <span className="text-[#E5A93B]">|</span> DIAMONDS
+                  {taglineParts.map((part, index) => (
+                    <React.Fragment key={`${part}-${index}`}>
+                      {index > 0 && (
+                        <>
+                          {" "}
+                          <span className="text-[#E5A93B]">|</span>{" "}
+                        </>
+                      )}
+                      {part}
+                    </React.Fragment>
+                  ))}
                 </p>
               </div>
             </div>
@@ -176,10 +202,7 @@ export function Footer() {
                     <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
                     <path d="M16 16h5v5" />
                   </svg>
-                  <span className="leading-snug">
-                    Rates update once every morning based on daily market
-                    openings.
-                  </span>
+                  <span className="leading-snug">{settings.updateNotice}</span>
                 </li>
 
                 {/* Location */}
@@ -191,7 +214,7 @@ export function Footer() {
                   >
                     <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
                   </svg>
-                  <span>Kirtipur, Kathmandu</span>
+                  <span>{settings.address}</span>
                 </li>
 
                 {/* Phone Numbers */}
@@ -204,19 +227,19 @@ export function Footer() {
                     <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z" />
                   </svg>
                   <div className="flex flex-wrap items-center gap-x-2">
-                    <a
-                      href="tel:+9779851132038"
-                      className="hover:text-[#E5A93B] transition-colors"
-                    >
-                      9851132038
-                    </a>
-                    <span className="text-[#E5A93B]">|</span>
-                    <a
-                      href="tel:+9779869222022"
-                      className="hover:text-[#E5A93B] transition-colors"
-                    >
-                      9869222022
-                    </a>
+                    {phoneNumbers.map((phone, index) => (
+                      <React.Fragment key={`${phone}-${index}`}>
+                        {index > 0 && (
+                          <span className="text-[#E5A93B]">|</span>
+                        )}
+                        <a
+                          href={getTelHref(phone)}
+                          className="hover:text-[#E5A93B] transition-colors"
+                        >
+                          {phone}
+                        </a>
+                      </React.Fragment>
+                    ))}
                   </div>
                 </li>
 
@@ -230,10 +253,10 @@ export function Footer() {
                     <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
                   </svg>
                   <a
-                    href="mailto:dsquarejewellers2075@gmail.com"
+                    href={`mailto:${settings.email}`}
                     className="hover:text-[#E5A93B] transition-colors break-all"
                   >
-                    dsquarejewellers2075@gmail.com
+                    {settings.email}
                   </a>
                 </li>
               </ul>
