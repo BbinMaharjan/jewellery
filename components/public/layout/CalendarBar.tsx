@@ -40,13 +40,27 @@ function splitDateAndDay(raw: string, fallbackDay: string) {
 }
 
 export function CalendarBar() {
-  const [dateStrings, setDateStrings] = useState(() => getDateStrings());
-  const [now, setNow] = useState(() => new Date());
+  // Initial state is deterministic so the page can be prerendered with
+  // Cache Components. The current date is read after mount in the effect.
+  const [today, setToday] = useState<{
+    english: string;
+    nepali: string;
+    englishWeekday: string;
+    nepaliWeekday: string;
+  } | null>(null);
 
   useEffect(() => {
     const update = () => {
-      setDateStrings(getDateStrings());
-      setNow(new Date());
+      const now = new Date();
+      const dateStrings = getDateStrings(now);
+      setToday({
+        english: dateStrings.english,
+        nepali: dateStrings.nepali,
+        englishWeekday: now.toLocaleDateString("en-US", {
+          weekday: "long",
+        }),
+        nepaliWeekday: NEPALI_WEEKDAYS[now.getDay()],
+      });
     };
 
     update();
@@ -54,20 +68,12 @@ export function CalendarBar() {
     return () => clearInterval(interval);
   }, []);
 
-  const englishWeekdayFallback = now.toLocaleDateString("en-US", {
-    weekday: "long",
-  });
-  const nepaliWeekdayFallback = NEPALI_WEEKDAYS[now.getDay()];
-
-  const english = splitDateAndDay(
-    dateStrings.english,
-    (dateStrings as { englishDay?: string }).englishDay ||
-      englishWeekdayFallback,
-  );
-  const nepali = splitDateAndDay(
-    dateStrings.nepali,
-    (dateStrings as { nepaliDay?: string }).nepaliDay || nepaliWeekdayFallback,
-  );
+  const english = today
+    ? splitDateAndDay(today.english, today.englishWeekday)
+    : { date: "", day: "" };
+  const nepali = today
+    ? splitDateAndDay(today.nepali, today.nepaliWeekday)
+    : { date: "", day: "" };
 
   return (
     <section

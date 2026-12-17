@@ -1,4 +1,11 @@
 import mongoose from "mongoose";
+import { config } from "dotenv";
+
+// Next.js gives pre-existing shell environment variables priority over
+// .env.local. A stale shell-level MONGODB_URI (for example localhost) would
+// otherwise shadow the project's .env.local URI. Prefer .env.local, matching
+// the override used in lib/dbSeed.ts.
+config({ path: ".env.local", override: true });
 
 const DEFAULT_MONGODB_URI = "mongodb://localhost:27017/jewellers";
 

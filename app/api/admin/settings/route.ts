@@ -1,9 +1,16 @@
 import { NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/auth";
 import { connectToDatabase } from "@/lib/mongoose";
 import { ShopSettings } from "@/models/ShopSettings";
 
 export async function GET() {
   try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     await connectToDatabase();
     // Try to find settings, if none exist return defaults
     const settings = await ShopSettings.findOne();
@@ -45,6 +52,11 @@ export async function GET() {
 // PUT /api/admin/settings - Update shop settings
 export async function PUT(request: Request) {
   try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     await connectToDatabase();
     const body = await request.json();
 
