@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "tsx lib/dbSeed.ts"
+    "seed": "tsx lib/dbSeed.ts",
+    "check:db": "tsx lib/checkDb.ts",
+    "api:test": "node scripts/apiTest.js"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.13",

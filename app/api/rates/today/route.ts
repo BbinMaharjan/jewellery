@@ -2,31 +2,44 @@ import { NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/mongoose";
 import { DailyRate } from "@/models/DailyRate";
 
+const DEFAULT_RATES = {
+  gold24K_perTola: 196200,
+  gold24K_per10Gram: 168500,
+  silver_perTola: 2150,
+  silver_per10Gram: 1842,
+};
+
 export async function GET() {
   try {
     await connectToDatabase();
-    const today = new Date();
-    today.setHours(0, 0, 0, 0); // Midnight of today
 
-    // Find the most recent published rate for today or the latest published
-    const rate = await DailyRate.findOne({
+    const startOfToday = new Date();
+    startOfToday.setHours(0, 0, 0, 0);
+    const startOfTomorrow = new Date(
+      startOfToday.getTime() + 24 * 60 * 60 * 1000,
+    );
+
+    // 1. Try to find today's published rate
+    let rate = await DailyRate.findOne({
       status: "published",
-      // Check if rateKey is today (same date, ignoring time)
       rateKey: {
-        gte: today,
-        lt: new Date(today.getTime() + 24 * 60 * 60 * 1000),
+        $gte: startOfToday,
+        $lt: startOfTomorrow,
       },
-    });
+    }).lean();
+
+    // 2. Fallback to the most recent published rate if today's isn't posted yet
+    if (!rate) {
+      rate = await DailyRate.findOne({ status: "published" })
+        .sort({ rateKey: -1 })
+        .lean();
+    }
 
     if (!rate) {
-      // Return default/hardcoded values if no published rate found
       return NextResponse.json({
         data: {
-          gold24K_perTola: 196200,
-          gold24K_per10Gram: 168500,
-          silver_perTola: 2150,
-          silver_per10Gram: 1842,
-          rateKey: today,
+          ...DEFAULT_RATES,
+          rateKey: startOfToday,
           status: "default",
         },
         fromDB: false,
@@ -40,23 +53,24 @@ export async function GET() {
         silver_perTola: rate.silver_perTola,
         silver_per10Gram: rate.silver_per10Gram,
         rateKey: rate.rateKey,
+        adDateLabel: rate.adDateLabel,
+        bsDateLabel: rate.bsDateLabel,
         status: rate.status,
       },
       fromDB: true,
     });
   } catch (error) {
     console.error("Error fetching today's rate:", error);
-    // Return default values on error
-    return NextResponse.json({
-      data: {
-        gold24K_perTola: 196200,
-        gold24K_per10Gram: 168500,
-        silver_perTola: 2150,
-        silver_per10Gram: 1842,
-        rateKey: new Date(),
-        status: "error",
+    return NextResponse.json(
+      {
+        data: {
+          ...DEFAULT_RATES,
+          rateKey: new Date(),
+          status: "error",
+        },
+        fromDB: false,
       },
-      fromDB: false,
-    });
+      { status: 500 },
+    );
   }
 }

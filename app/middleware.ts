@@ -1,30 +1,35 @@
 import { withAuth } from "next-auth/middleware";
+import { NextResponse } from "next/server";
 
 export default withAuth(
-  // The Pages Middleware takes either a regular Next.js config object,
-  // or a callback that receives an object with a `request` property.
-  // Needed so we can customize the signIn and signOut URLs.
+  function middleware(req) {
+    const token = req.nextauth.token;
+    const { pathname } = req.nextUrl;
+
+    // Optional: verify the JWT carries the "admin" role
+    if (pathname.startsWith("/admin") && token?.role !== "admin") {
+      const loginUrl = new URL("/admin/login", req.url);
+      loginUrl.searchParams.set("error", "AccessDenied");
+      return NextResponse.redirect(loginUrl);
+    }
+
+    return NextResponse.next();
+  },
   {
+    callbacks: {
+      authorized: ({ token }) => Boolean(token),
+    },
     pages: {
       signIn: "/admin/login",
     },
-    callbacks: {
-      authorized: ({ token, isLoading }) => {
-        // If the user is loading, don't authorize
-        if (isLoading) return false;
-        // Authorize if user is logged in
-        return !!token;
-      },
-    },
-  }
+    secret: process.env.NEXTAUTH_SECRET || process.env.AUTH_SECRET,
+  },
 );
 
-// Optionally, protect specific routes by adding them to the config
-// config: {
-//   matcher: [
-//     '/admin/dashboard/:',
-//     '/admin/rates/:',
-//     '/admin/settings/:',
-//     '/api/admin/:',
-//   ],
-// },
+export const config = {
+  matcher: [
+    "/admin/dashboard/:path*",
+    "/admin/rates/:path*",
+    "/admin/settings/:path*",
+  ],
+};
