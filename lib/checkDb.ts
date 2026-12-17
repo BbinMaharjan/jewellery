@@ -1,3 +1,10 @@
+import { config } from "dotenv";
+import mongoose from "mongoose";
+
+// Load .env.local variables (same as Next.js does)
+config({ path: ".env.local", override: true });
+config();
+
 import { connectToDatabase } from "./mongoose";
 
 async function main() {

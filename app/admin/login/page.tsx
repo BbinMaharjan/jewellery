@@ -43,25 +43,15 @@ export default function AdminLoginPage() {
   const onSubmit = async (values: LoginFormValues) => {
     setAuthError(null);
 
-    const result = await signIn("credentials", {
+    await signIn("credentials", {
       email: values.email.toLowerCase().trim(),
       password: values.password,
-      redirect: false,
       callbackUrl,
     });
 
-    if (result?.error) {
-      const errorText =
-        result.error === "CredentialsSignin"
-          ? "Invalid email or password. Please try again."
-          : result.error;
-      setAuthError(errorText);
-      message.error(errorText);
-      return;
-    }
-
-    message.success("Welcome back to D Square Jewellers Admin!");
-    router.push(result?.url || callbackUrl);
+    // With redirect: true (default), NextAuth handles the redirect
+    // to the callbackUrl after successful authentication
+    router.push("/admin/dashboard");
     router.refresh();
   };
 
