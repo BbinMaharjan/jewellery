@@ -72,15 +72,6 @@ export default function AdminLoginForm() {
       <div className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-[#F2C96B]/10 blur-3xl" />
 
       <div className="relative w-full max-w-md">
-        {/* Top Back Link */}
-        <Link
-          href="/"
-          className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-[#F5E6C8]/85 transition hover:text-[#F2C96B]"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to D Square Jewellers
-        </Link>
-
         {/* Login Card */}
         <div className="overflow-hidden rounded-2xl border border-[#E5C67E]/40 bg-[#FAF6EE] shadow-2xl">
           {/* Gold Top Trim */}

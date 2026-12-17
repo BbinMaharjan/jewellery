@@ -2,6 +2,7 @@ import { connection } from "next/server";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { authOptions } from "@/auth";
+import AdminHeader from "./admin-header";
 
 // The auth check blocks rendering until the request arrives (cookies/session).
 // `instant = false` allows this segment to block during navigation validation.
@@ -27,5 +28,15 @@ export default async function ProtectedAdminLayout({
     redirect("/admin/login");
   }
 
-  return <>{children}</>;
+  return (
+    <div className="min-h-screen bg-[#FAF6EE]">
+      <AdminHeader
+        user={{
+          name: session.user.name ?? null,
+          email: session.user.email ?? null,
+        }}
+      />
+      {children}
+    </div>
+  );
 }

@@ -588,7 +588,7 @@ export default function RatesClient() {
         }}
         footer={null}
         width={740}
-        destroyOnClose
+        destroyOnHidden
       >
         <form
           onSubmit={handleSubmit((values) => saveMutation.mutate(values))}
