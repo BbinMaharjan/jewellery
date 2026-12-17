@@ -5,7 +5,7 @@ import { connectDB } from "../lib/mongoose";
 import { Admin } from "../models/Admin";
 import { DailyRate } from "../models/DailyRate";
 import { ShopSettings } from "../models/ShopSettings";
-import { getDateStrings } from "../utils/nepali-date";
+import { getDateStrings, getRateDateLabels } from "../utils/nepali-date";
 
 // .env.local wins over a shell MONGODB_URI (for example localhost).
 // .env only fills keys that are still missing.
@@ -67,17 +67,19 @@ async function seed() {
   if (!existingRate) {
     const today = new Date();
     const dateStrings = getDateStrings(today);
-    const englishDay = today.toLocaleDateString("en-US", {
-      weekday: "long",
-      timeZone: "Asia/Kathmandu",
-    });
+    const labels = getRateDateLabels(today);
 
     const sampleRate = new DailyRate({
       rateKey: today,
-      adDateLabel: dateStrings.english,
-      adWeekday: englishDay,
-      bsDateLabel: dateStrings.nepali,
-      bsWeekday: `(${englishDay})`,
+      adDateLabel: labels?.adDateLabel ?? dateStrings.english,
+      adWeekday:
+        labels?.adWeekday ??
+        today.toLocaleDateString("en-US", {
+          weekday: "long",
+          timeZone: "Asia/Kathmandu",
+        }),
+      bsDateLabel: labels?.bsDateLabel ?? dateStrings.nepali,
+      bsWeekday: labels?.bsWeekday ?? "",
       gold24K_perTola: 196200,
       gold24K_per10Gram: 168500,
       silver_perTola: 2150,

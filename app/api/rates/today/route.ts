@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectToDatabase } from "@/lib/mongoose";
 import { DailyRate } from "@/models/DailyRate";
-import { getDateStrings, NEPALI_WEEKDAYS } from "@/utils/nepali-date";
+import { getDateStrings, getRateDateLabels } from "@/utils/nepali-date";
 
 const DEFAULT_RATES = {
   gold24K_perTola: 196200,
@@ -12,13 +12,16 @@ const DEFAULT_RATES = {
 
 function buildFallbackRate(date: Date, status: string) {
   const dateStrings = getDateStrings(date);
+  const labels = getRateDateLabels(date);
   return {
     ...DEFAULT_RATES,
     rateKey: date,
-    adDateLabel: dateStrings.english,
-    adWeekday: date.toLocaleDateString("en-US", { weekday: "long" }),
-    bsDateLabel: dateStrings.nepali,
-    bsWeekday: `(${NEPALI_WEEKDAYS[date.getDay()]})`,
+    adDateLabel: labels?.adDateLabel ?? dateStrings.english,
+    adWeekday:
+      labels?.adWeekday ??
+      date.toLocaleDateString("en-US", { weekday: "long" }),
+    bsDateLabel: labels?.bsDateLabel ?? dateStrings.nepali,
+    bsWeekday: labels?.bsWeekday ?? "",
     status,
   };
 }

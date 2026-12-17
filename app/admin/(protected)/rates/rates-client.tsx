@@ -18,6 +18,10 @@ import {
 } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import {
+  formatDateInput,
+  getRateDateLabels,
+} from "@/utils/nepali-date";
+import {
   CalendarDays,
   CheckCircle2,
   Coins,
@@ -75,6 +79,25 @@ function formatNrs(value: number): string {
   return `NRs. ${value.toLocaleString("en-NP")}`;
 }
 
+function buildDefaultFormValues(): RateFormValues {
+  const today = new Date();
+  const labels = getRateDateLabels(today);
+
+  return {
+    rateKey: formatDateInput(today),
+    adDateLabel: labels?.adDateLabel ?? "",
+    adWeekday: labels?.adWeekday ?? "",
+    bsDateLabel: labels?.bsDateLabel ?? "",
+    bsWeekday: labels?.bsWeekday ?? "",
+    gold24K_perTola: "196200",
+    gold24K_per10Gram: "168500",
+    silver_perTola: "2150",
+    silver_per10Gram: "1842",
+    status: "published",
+    remarks: "",
+  };
+}
+
 function RateStatSkeleton() {
   return (
     <div className="flex items-center justify-between rounded-2xl border border-[#E8DEC8] bg-white px-5 py-4 shadow-xs">
@@ -123,28 +146,17 @@ export default function RatesClient() {
     "All" | "Published" | "Draft"
   >("All");
 
-  const defaultFormValues: RateFormValues = {
-    rateKey: new Date().toISOString().split("T")[0],
-    adDateLabel: "December 17, 2026",
-    adWeekday: "Thursday",
-    bsDateLabel: "१ पौष २०८३",
-    bsWeekday: "(बिहीबार)",
-    gold24K_perTola: "196200",
-    gold24K_per10Gram: "168500",
-    silver_perTola: "2150",
-    silver_per10Gram: "1842",
-    status: "published",
-    remarks: "",
-  };
+  const initialFormValues = useMemo(() => buildDefaultFormValues(), []);
 
   const {
     control,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<RateFormValues>({
     resolver: zodResolver(rateFormSchema),
-    defaultValues: defaultFormValues,
+    defaultValues: initialFormValues,
   });
 
   useEffect(() => {
@@ -154,13 +166,14 @@ export default function RatesClient() {
         typeof editingRate.rateKey === "string"
           ? editingRate.rateKey.slice(0, 10)
           : new Date(editingRate.rateKey).toISOString().slice(0, 10);
+      const labels = getRateDateLabels(normalizedDate);
 
       reset({
         rateKey: normalizedDate,
-        adDateLabel: editingRate.adDateLabel,
-        adWeekday: editingRate.adWeekday,
-        bsDateLabel: editingRate.bsDateLabel,
-        bsWeekday: editingRate.bsWeekday,
+        adDateLabel: labels?.adDateLabel || editingRate.adDateLabel,
+        adWeekday: labels?.adWeekday || editingRate.adWeekday,
+        bsDateLabel: labels?.bsDateLabel || editingRate.bsDateLabel,
+        bsWeekday: labels?.bsWeekday || editingRate.bsWeekday,
         gold24K_perTola: String(editingRate.gold24K_perTola),
         gold24K_per10Gram: String(editingRate.gold24K_per10Gram),
         silver_perTola: String(editingRate.silver_perTola),
@@ -169,9 +182,19 @@ export default function RatesClient() {
         remarks: editingRate.remarks ?? "",
       });
     } else {
-      reset(defaultFormValues);
+      reset(buildDefaultFormValues());
     }
   }, [showForm, formMode, editingRate, reset]);
+
+  const handleRateDateChange = (value: string) => {
+    const labels = getRateDateLabels(value);
+    if (!labels) return;
+
+    setValue("adDateLabel", labels.adDateLabel, { shouldValidate: true });
+    setValue("adWeekday", labels.adWeekday, { shouldValidate: true });
+    setValue("bsDateLabel", labels.bsDateLabel, { shouldValidate: true });
+    setValue("bsWeekday", labels.bsWeekday, { shouldValidate: true });
+  };
 
   const saveMutation = useMutation({
     mutationFn: async (data: RateFormValues) => {
@@ -651,7 +674,16 @@ export default function RatesClient() {
                 <Controller
                   name="rateKey"
                   control={control}
-                  render={({ field }) => <AntdInput {...field} type="date" />}
+                  render={({ field }) => (
+                    <AntdInput
+                      {...field}
+                      type="date"
+                      onChange={(event) => {
+                        field.onChange(event);
+                        handleRateDateChange(event.target.value);
+                      }}
+                    />
+                  )}
                 />
                 {errors.rateKey && (
                   <p className="mt-1 text-xs text-red-600">
@@ -725,9 +757,16 @@ export default function RatesClient() {
                   name="bsDateLabel"
                   control={control}
                   render={({ field }) => (
-                    <AntdInput {...field} placeholder="१ पौष २०८३" />
+                    <AntdInput
+                      {...field}
+                      disabled
+                      placeholder="Auto-converted from rate date"
+                    />
                   )}
                 />
+                <p className="mt-1 text-[11px] text-stone-500">
+                  Auto-converted from the English rate date.
+                </p>
                 {errors.bsDateLabel && (
                   <p className="mt-1 text-xs text-red-600">
                     {errors.bsDateLabel.message}
@@ -743,7 +782,11 @@ export default function RatesClient() {
                   name="bsWeekday"
                   control={control}
                   render={({ field }) => (
-                    <AntdInput {...field} placeholder="(बिहीबार)" />
+                    <AntdInput
+                      {...field}
+                      disabled
+                      placeholder="(बिहिबार)"
+                    />
                   )}
                 />
                 {errors.bsWeekday && (
