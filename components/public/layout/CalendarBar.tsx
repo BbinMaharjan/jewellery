@@ -1,8 +1,22 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { Skeleton } from "antd";
 import { getDateStrings, NEPALI_WEEKDAYS } from "../../../utils/nepali-date";
 import { useLandingData } from "../landing-data";
+
+function DateSkeleton({ width }: { width: number }) {
+  return (
+    <div className="flex flex-col items-center gap-1.5">
+      <Skeleton.Input active size="small" style={{ width, height: 18 }} />
+      <Skeleton.Input
+        active
+        size="small"
+        style={{ width: Math.round(width * 0.45), height: 12 }}
+      />
+    </div>
+  );
+}
 
 function CalendarGridIcon({ className = "w-7 h-7" }: { className?: string }) {
   return (
@@ -41,7 +55,7 @@ function splitDateAndDay(raw: string, fallbackDay: string) {
 }
 
 export function CalendarBar() {
-  const { rate } = useLandingData();
+  const { rate, isRateLoading } = useLandingData();
 
   // Initial state is deterministic so the page can be prerendered with
   // Cache Components. The current date is read after mount in the effect.
@@ -102,18 +116,26 @@ export function CalendarBar() {
             <div className="flex items-center gap-4 pr-8">
               <CalendarGridIcon className="w-7 h-7 shrink-0" />
               <div className="text-center">
-                <p
-                  className="text-lg font-bold text-[#4A0E0E] leading-snug"
-                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                >
-                  {english.date}
-                </p>
-                <p
-                  className="text-xs font-medium text-[#4A0E0E]/80"
-                  style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                >
-                  ({english.day})
-                </p>
+                {isRateLoading ? (
+                  <DateSkeleton width={150} />
+                ) : (
+                  <>
+                    <p
+                      className="text-lg font-bold text-[#4A0E0E] leading-snug"
+                      style={{
+                        fontFamily: "'Playfair Display', Georgia, serif",
+                      }}
+                    >
+                      {english.date}
+                    </p>
+                    <p
+                      className="text-xs font-medium text-[#4A0E0E]/80"
+                      style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                    >
+                      ({english.day})
+                    </p>
+                  </>
+                )}
               </div>
             </div>
 
@@ -124,22 +146,28 @@ export function CalendarBar() {
             <div className="flex items-center gap-4 pl-8">
               <CalendarGridIcon className="w-7 h-7 shrink-0" />
               <div className="text-center">
-                <p
-                  className="text-lg font-bold text-[#4A0E0E] leading-snug"
-                  style={{
-                    fontFamily: "'Noto Sans Devanagari', sans-serif",
-                  }}
-                >
-                  {nepali.date}
-                </p>
-                <p
-                  className="text-xs font-medium text-[#4A0E0E]/80"
-                  style={{
-                    fontFamily: "'Noto Sans Devanagari', sans-serif",
-                  }}
-                >
-                  ({nepali.day})
-                </p>
+                {isRateLoading ? (
+                  <DateSkeleton width={170} />
+                ) : (
+                  <>
+                    <p
+                      className="text-lg font-bold text-[#4A0E0E] leading-snug"
+                      style={{
+                        fontFamily: "'Noto Sans Devanagari', sans-serif",
+                      }}
+                    >
+                      {nepali.date}
+                    </p>
+                    <p
+                      className="text-xs font-medium text-[#4A0E0E]/80"
+                      style={{
+                        fontFamily: "'Noto Sans Devanagari', sans-serif",
+                      }}
+                    >
+                      ({nepali.day})
+                    </p>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -154,18 +182,24 @@ export function CalendarBar() {
           <div className="w-full flex items-center justify-center gap-3.5 bg-[#F6E6CE] border border-[#E5CFA8] rounded-full px-6 py-2.5 shadow-sm">
             <CalendarGridIcon className="w-6 h-6 shrink-0" />
             <div className="text-center">
-              <p
-                className="text-base font-bold text-[#4A0E0E] leading-tight"
-                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-              >
-                {english.date}
-              </p>
-              <p
-                className="text-[11px] font-medium text-[#4A0E0E]/80"
-                style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-              >
-                ({english.day})
-              </p>
+              {isRateLoading ? (
+                <DateSkeleton width={140} />
+              ) : (
+                <>
+                  <p
+                    className="text-base font-bold text-[#4A0E0E] leading-tight"
+                    style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                  >
+                    {english.date}
+                  </p>
+                  <p
+                    className="text-[11px] font-medium text-[#4A0E0E]/80"
+                    style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                  >
+                    ({english.day})
+                  </p>
+                </>
+              )}
             </div>
           </div>
 
@@ -180,18 +214,24 @@ export function CalendarBar() {
           <div className="w-full flex items-center justify-center gap-3.5 bg-[#F6E6CE] border border-[#E5CFA8] rounded-full px-6 py-2.5 shadow-sm">
             <CalendarGridIcon className="w-6 h-6 shrink-0" />
             <div className="text-center">
-              <p
-                className="text-base font-bold text-[#4A0E0E] leading-tight"
-                style={{ fontFamily: "'Noto Sans Devanagari', sans-serif" }}
-              >
-                {nepali.date}
-              </p>
-              <p
-                className="text-[11px] font-medium text-[#4A0E0E]/80"
-                style={{ fontFamily: "'Noto Sans Devanagari', sans-serif" }}
-              >
-                ({nepali.day})
-              </p>
+              {isRateLoading ? (
+                <DateSkeleton width={160} />
+              ) : (
+                <>
+                  <p
+                    className="text-base font-bold text-[#4A0E0E] leading-tight"
+                    style={{ fontFamily: "'Noto Sans Devanagari', sans-serif" }}
+                  >
+                    {nepali.date}
+                  </p>
+                  <p
+                    className="text-[11px] font-medium text-[#4A0E0E]/80"
+                    style={{ fontFamily: "'Noto Sans Devanagari', sans-serif" }}
+                  >
+                    ({nepali.day})
+                  </p>
+                </>
+              )}
             </div>
           </div>
         </div>

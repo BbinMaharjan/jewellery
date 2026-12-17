@@ -45,6 +45,43 @@ function formatNrs(value: number): string {
   return `NRs. ${value.toLocaleString("en-NP")}`;
 }
 
+function KpiCardSkeleton() {
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-[#E8DEC8] bg-white p-6 shadow-sm">
+      <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#E8CDA0] via-[#F2C96B]/70 to-[#E8CDA0]" />
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex-1 space-y-2">
+          <Skeleton.Input active size="small" style={{ width: 96 }} />
+          <Skeleton.Input active size="small" style={{ width: 72 }} />
+        </div>
+        <Skeleton.Avatar active size={40} shape="square" />
+      </div>
+      <div className="mt-5">
+        <Skeleton.Input
+          active
+          size="large"
+          style={{ width: 190, maxWidth: "80%", height: 34 }}
+        />
+      </div>
+      <div className="mt-4 border-t border-[#F3ECE0] pt-3">
+        <Skeleton.Input active size="small" style={{ width: 160 }} />
+      </div>
+    </div>
+  );
+}
+
+function InsightCardSkeleton() {
+  return (
+    <div className="flex items-center justify-between rounded-2xl border border-[#E8DEC8] bg-white px-5 py-4 shadow-xs">
+      <div className="flex-1 space-y-2">
+        <Skeleton.Input active size="small" style={{ width: 110 }} />
+        <Skeleton.Input active size="large" style={{ width: 56, height: 28 }} />
+      </div>
+      <Skeleton.Button active size="small" style={{ width: 68 }} />
+    </div>
+  );
+}
+
 export default function DashboardPage() {
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -200,6 +237,12 @@ export default function DashboardPage() {
       <main className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
         {/* Metallic Gold & Silver KPI Grid */}
         <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {isLoading ? (
+            Array.from({ length: 4 }).map((_, index) => (
+              <KpiCardSkeleton key={index} />
+            ))
+          ) : (
+            <>
           {/* Gold 24K Per Tola */}
           <div className="group relative overflow-hidden rounded-2xl border border-[#E5C67E] bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
             <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#B87D14] via-[#E8B84B] to-[#C9932C]" />
@@ -307,10 +350,18 @@ export default function DashboardPage() {
               </span>
             </div>
           </div>
+            </>
+          )}
         </section>
 
         {/* Secondary Insights Strip */}
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {isLoading ? (
+            Array.from({ length: 3 }).map((_, index) => (
+              <InsightCardSkeleton key={index} />
+            ))
+          ) : (
+            <>
           <div className="flex items-center justify-between rounded-2xl border border-[#E8DEC8] bg-white px-5 py-4 shadow-xs">
             <div>
               <p className="text-xs font-medium uppercase tracking-wider text-stone-500">
@@ -352,6 +403,8 @@ export default function DashboardPage() {
               Unpublished
             </span>
           </div>
+            </>
+          )}
         </section>
 
         {/* Recent Rate Entries Table Card */}
@@ -361,9 +414,18 @@ export default function DashboardPage() {
               <h2 className="font-serif text-xl font-bold text-[#3A0A08]">
                 Recent Rate Entries
               </h2>
-              <p className="mt-0.5 text-xs text-stone-500">
-                Showing {filteredRates.length} of {total} daily market logs
-              </p>
+              {isLoading ? (
+                <Skeleton.Input
+                  active
+                  size="small"
+                  className="mt-1.5"
+                  style={{ width: 150 }}
+                />
+              ) : (
+                <p className="mt-0.5 text-xs text-stone-500">
+                  Showing {filteredRates.length} of {total} daily market logs
+                </p>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-3">

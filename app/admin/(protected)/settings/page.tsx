@@ -179,8 +179,75 @@ export default function SettingsPage() {
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {isLoading ? (
-          <div className="rounded-2xl border border-[#E8DEC8] bg-white p-8 shadow-sm">
-            <Skeleton active paragraph={{ rows: 7 }} />
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+            <div className="space-y-6 rounded-2xl border border-[#E8DEC8] bg-white p-6 shadow-sm sm:p-8 lg:col-span-2">
+              <div className="space-y-4 rounded-xl border border-[#EFE7D6] bg-[#FAF8F4] p-5">
+                <Skeleton.Input active size="small" style={{ width: 160 }} />
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {Array.from({ length: 3 }).map((_, index) => (
+                    <div
+                      key={index}
+                      className={
+                        index === 2 ? "space-y-2 sm:col-span-2" : "space-y-2"
+                      }
+                    >
+                      <Skeleton.Input
+                        active
+                        size="small"
+                        style={{ width: 100 }}
+                      />
+                      <Skeleton.Input
+                        active
+                        size="large"
+                        style={{ width: "100%" }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-4 rounded-xl border border-[#E5C67E]/60 bg-amber-50/40 p-5">
+                <Skeleton.Input active size="small" style={{ width: 180 }} />
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {Array.from({ length: 3 }).map((_, index) => (
+                    <div
+                      key={index}
+                      className={
+                        index === 2 ? "space-y-2 sm:col-span-2" : "space-y-2"
+                      }
+                    >
+                      <Skeleton.Input
+                        active
+                        size="small"
+                        style={{ width: 90 }}
+                      />
+                      <Skeleton.Input
+                        active
+                        size="large"
+                        style={{ width: "100%" }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-3 pt-2">
+                <Skeleton.Button active size="large" style={{ width: 88 }} />
+                <Skeleton.Button active size="large" style={{ width: 138 }} />
+              </div>
+            </div>
+
+            <aside>
+              <div className="space-y-4 rounded-2xl border border-[#E5C67E] bg-white p-5 shadow-sm">
+                <Skeleton.Input active size="small" style={{ width: 140 }} />
+                <Skeleton.Input
+                  active
+                  size="large"
+                  style={{ width: 220, maxWidth: "100%" }}
+                />
+                <Skeleton active paragraph={{ rows: 5 }} />
+              </div>
+            </aside>
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">

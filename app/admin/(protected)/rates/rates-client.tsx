@@ -75,6 +75,18 @@ function formatNrs(value: number): string {
   return `NRs. ${value.toLocaleString("en-NP")}`;
 }
 
+function RateStatSkeleton() {
+  return (
+    <div className="flex items-center justify-between rounded-2xl border border-[#E8DEC8] bg-white px-5 py-4 shadow-xs">
+      <div className="flex-1 space-y-2">
+        <Skeleton.Input active size="small" style={{ width: 104 }} />
+        <Skeleton.Input active size="large" style={{ width: 56, height: 28 }} />
+      </div>
+      <Skeleton.Avatar active size={40} shape="square" />
+    </div>
+  );
+}
+
 export default function RatesClient() {
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -471,6 +483,12 @@ export default function RatesClient() {
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
         {/* Quick Stats Strip */}
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {isLoading ? (
+            Array.from({ length: 3 }).map((_, index) => (
+              <RateStatSkeleton key={index} />
+            ))
+          ) : (
+            <>
           <div className="flex items-center justify-between rounded-2xl border border-[#E8DEC8] bg-white px-5 py-4 shadow-xs">
             <div>
               <p className="text-xs font-medium uppercase tracking-wider text-stone-500">
@@ -512,6 +530,8 @@ export default function RatesClient() {
               <Coins className="h-5 w-5" />
             </div>
           </div>
+            </>
+          )}
         </section>
 
         {/* Table Card */}
@@ -544,9 +564,13 @@ export default function RatesClient() {
                   { label: "Draft", value: "Draft" },
                 ]}
               />
-              <span className="hidden text-xs text-stone-500 md:inline">
-                Showing {filteredRates.length} of {total}
-              </span>
+              {isLoading ? (
+                <Skeleton.Input active size="small" style={{ width: 110 }} />
+              ) : (
+                <span className="hidden text-xs text-stone-500 md:inline">
+                  Showing {filteredRates.length} of {total}
+                </span>
+              )}
             </div>
           </div>
 
@@ -557,8 +581,28 @@ export default function RatesClient() {
               </p>
             )}
             {isLoading ? (
-              <div className="p-4">
-                <Skeleton active paragraph={{ rows: 6 }} />
+              <div className="space-y-3 p-4">
+                {Array.from({ length: 6 }).map((_, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center gap-4 rounded-xl border border-[#F3ECE0] bg-[#FDFBF7] px-4 py-3"
+                  >
+                    <Skeleton.Input
+                      active
+                      size="small"
+                      style={{ width: 120 }}
+                    />
+                    <Skeleton.Input
+                      active
+                      size="small"
+                      style={{ width: 90, marginLeft: "auto" }}
+                    />
+                    <Skeleton.Input active size="small" style={{ width: 90 }} />
+                    <Skeleton.Input active size="small" style={{ width: 90 }} />
+                    <Skeleton.Input active size="small" style={{ width: 90 }} />
+                    <Skeleton.Button active size="small" style={{ width: 72 }} />
+                  </div>
+                ))}
               </div>
             ) : (
               <AntdTable

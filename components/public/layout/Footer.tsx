@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Skeleton } from "antd";
 import { useLandingData } from "../landing-data";
 
 function FooterDiamondLogo({
@@ -132,7 +133,7 @@ function getTelHref(phone: string): string {
 }
 
 export function Footer() {
-  const { settings } = useLandingData();
+  const { settings, isSettingsLoading } = useLandingData();
   const taglineParts = settings.tagline
     .split("|")
     .map((part) => part.trim())
@@ -155,28 +156,47 @@ export function Footer() {
             <div className="flex items-center justify-center md:justify-end md:pr-10 gap-3.5">
               <FooterDiamondLogo className="w-14 h-14 sm:w-16 sm:h-16 shrink-0" />
               <div>
-                <h2
-                  className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-tight"
-                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                >
-                  {settings.shopName}
-                </h2>
-                <p
-                  className="mt-1 text-[11px] sm:text-xs font-medium uppercase tracking-[0.22em] text-[#E8D5B7]"
-                  style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                >
-                  {taglineParts.map((part, index) => (
-                    <React.Fragment key={`${part}-${index}`}>
-                      {index > 0 && (
-                        <>
-                          {" "}
-                          <span className="text-[#E5A93B]">|</span>{" "}
-                        </>
-                      )}
-                      {part}
-                    </React.Fragment>
-                  ))}
-                </p>
+                {isSettingsLoading ? (
+                  <div className="flex flex-col gap-2">
+                    <Skeleton.Input
+                      active
+                      size="large"
+                      style={{ width: 200, maxWidth: "70vw", height: 26 }}
+                    />
+                    <Skeleton.Input
+                      active
+                      size="small"
+                      style={{ width: 160, maxWidth: "70vw" }}
+                    />
+                  </div>
+                ) : (
+                  <>
+                    <h2
+                      className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-tight"
+                      style={{
+                        fontFamily: "'Playfair Display', Georgia, serif",
+                      }}
+                    >
+                      {settings.shopName}
+                    </h2>
+                    <p
+                      className="mt-1 text-[11px] sm:text-xs font-medium uppercase tracking-[0.22em] text-[#E8D5B7]"
+                      style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                    >
+                      {taglineParts.map((part, index) => (
+                        <React.Fragment key={`${part}-${index}`}>
+                          {index > 0 && (
+                            <>
+                              {" "}
+                              <span className="text-[#E5A93B]">|</span>{" "}
+                            </>
+                          )}
+                          {part}
+                        </React.Fragment>
+                      ))}
+                    </p>
+                  </>
+                )}
               </div>
             </div>
 
@@ -202,7 +222,15 @@ export function Footer() {
                     <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
                     <path d="M16 16h5v5" />
                   </svg>
-                  <span className="leading-snug">{settings.updateNotice}</span>
+                  {isSettingsLoading ? (
+                    <Skeleton.Input
+                      active
+                      size="small"
+                      style={{ width: 240, maxWidth: "100%", height: 34 }}
+                    />
+                  ) : (
+                    <span className="leading-snug">{settings.updateNotice}</span>
+                  )}
                 </li>
 
                 {/* Location */}
@@ -214,7 +242,15 @@ export function Footer() {
                   >
                     <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" />
                   </svg>
-                  <span>{settings.address}</span>
+                  {isSettingsLoading ? (
+                    <Skeleton.Input
+                      active
+                      size="small"
+                      style={{ width: 150, maxWidth: "100%" }}
+                    />
+                  ) : (
+                    <span>{settings.address}</span>
+                  )}
                 </li>
 
                 {/* Phone Numbers */}
@@ -226,21 +262,29 @@ export function Footer() {
                   >
                     <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z" />
                   </svg>
-                  <div className="flex flex-wrap items-center gap-x-2">
-                    {phoneNumbers.map((phone, index) => (
-                      <React.Fragment key={`${phone}-${index}`}>
-                        {index > 0 && (
-                          <span className="text-[#E5A93B]">|</span>
-                        )}
-                        <a
-                          href={getTelHref(phone)}
-                          className="hover:text-[#E5A93B] transition-colors"
-                        >
-                          {phone}
-                        </a>
-                      </React.Fragment>
-                    ))}
-                  </div>
+                  {isSettingsLoading ? (
+                    <Skeleton.Input
+                      active
+                      size="small"
+                      style={{ width: 190, maxWidth: "100%" }}
+                    />
+                  ) : (
+                    <div className="flex flex-wrap items-center gap-x-2">
+                      {phoneNumbers.map((phone, index) => (
+                        <React.Fragment key={`${phone}-${index}`}>
+                          {index > 0 && (
+                            <span className="text-[#E5A93B]">|</span>
+                          )}
+                          <a
+                            href={getTelHref(phone)}
+                            className="hover:text-[#E5A93B] transition-colors"
+                          >
+                            {phone}
+                          </a>
+                        </React.Fragment>
+                      ))}
+                    </div>
+                  )}
                 </li>
 
                 {/* Email */}
@@ -252,12 +296,20 @@ export function Footer() {
                   >
                     <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
                   </svg>
-                  <a
-                    href={`mailto:${settings.email}`}
-                    className="hover:text-[#E5A93B] transition-colors break-all"
-                  >
-                    {settings.email}
-                  </a>
+                  {isSettingsLoading ? (
+                    <Skeleton.Input
+                      active
+                      size="small"
+                      style={{ width: 220, maxWidth: "100%" }}
+                    />
+                  ) : (
+                    <a
+                      href={`mailto:${settings.email}`}
+                      className="hover:text-[#E5A93B] transition-colors break-all"
+                    >
+                      {settings.email}
+                    </a>
+                  )}
                 </li>
               </ul>
             </div>

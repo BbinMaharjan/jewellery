@@ -55,11 +55,15 @@ export const DEFAULT_SHOP_SETTINGS: ShopSettingsData = {
 interface LandingDataContextValue {
   rate: TodayRate;
   settings: ShopSettingsData;
+  isRateLoading: boolean;
+  isSettingsLoading: boolean;
 }
 
 const LandingDataContext = createContext<LandingDataContextValue>({
   rate: DEFAULT_TODAY_RATE,
   settings: DEFAULT_SHOP_SETTINGS,
+  isRateLoading: false,
+  isSettingsLoading: false,
 });
 
 function asPositiveNumber(value: unknown, fallback: number): number {
@@ -83,6 +87,11 @@ export function LandingDataProvider({ children }: { children: ReactNode }) {
   const [rate, setRate] = useState<TodayRate>(DEFAULT_TODAY_RATE);
   const [settings, setSettings] =
     useState<ShopSettingsData>(DEFAULT_SHOP_SETTINGS);
+  // Start as false so the static prerendered HTML shows the default content.
+  // Loading is switched on after mount while the first API request is in
+  // flight, then switched off once it resolves (successfully or not).
+  const [isRateLoading, setIsRateLoading] = useState(false);
+  const [isSettingsLoading, setIsSettingsLoading] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -122,6 +131,8 @@ export function LandingDataProvider({ children }: { children: ReactNode }) {
         });
       } catch {
         // Keep the last known / fallback values when the API is unreachable.
+      } finally {
+        if (!cancelled) setIsRateLoading(false);
       }
     };
 
@@ -155,9 +166,13 @@ export function LandingDataProvider({ children }: { children: ReactNode }) {
         });
       } catch {
         // Keep the last known / fallback values when the API is unreachable.
+      } finally {
+        if (!cancelled) setIsSettingsLoading(false);
       }
     };
 
+    setIsRateLoading(true);
+    setIsSettingsLoading(true);
     void loadRate();
     void loadSettings();
 
@@ -172,7 +187,10 @@ export function LandingDataProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const value = useMemo(() => ({ rate, settings }), [rate, settings]);
+  const value = useMemo(
+    () => ({ rate, settings, isRateLoading, isSettingsLoading }),
+    [rate, settings, isRateLoading, isSettingsLoading],
+  );
 
   return (
     <LandingDataContext.Provider value={value}>

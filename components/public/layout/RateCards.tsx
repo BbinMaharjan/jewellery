@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Skeleton } from "antd";
 import { useLandingData } from "../landing-data";
 
 function formatNrs(value: number): string {
@@ -394,9 +395,16 @@ interface RateCardProps {
   variant: "gold" | "silver";
   tolaRate: string;
   tenGramRate: string;
+  loading?: boolean;
 }
 
-function BullionCard({ title, variant, tolaRate, tenGramRate }: RateCardProps) {
+function BullionCard({
+  title,
+  variant,
+  tolaRate,
+  tenGramRate,
+  loading = false,
+}: RateCardProps) {
   const isGold = variant === "gold";
 
   return (
@@ -447,10 +455,18 @@ function BullionCard({ title, variant, tolaRate, tenGramRate }: RateCardProps) {
               Per Tola (11.664 g)
             </p>
             <div
-              className="w-full max-w-[210px] bg-[#4A0E0E] text-white font-bold text-lg sm:text-2xl md:text-[26px] py-2.5 sm:py-3 px-3 rounded-xl shadow-sm tracking-tight"
+              className="w-full max-w-[210px] bg-[#4A0E0E] text-white font-bold text-lg sm:text-2xl md:text-[26px] py-2.5 sm:py-3 px-3 rounded-xl shadow-sm tracking-tight flex items-center justify-center"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
-              {tolaRate}
+              {loading ? (
+                <Skeleton.Input
+                  active
+                  size="small"
+                  style={{ width: "70%", height: 22 }}
+                />
+              ) : (
+                tolaRate
+              )}
             </div>
           </div>
 
@@ -463,10 +479,18 @@ function BullionCard({ title, variant, tolaRate, tenGramRate }: RateCardProps) {
               Per 10 Grams
             </p>
             <div
-              className="w-full max-w-[210px] bg-[#4A0E0E] text-white font-bold text-lg sm:text-2xl md:text-[26px] py-2.5 sm:py-3 px-3 rounded-xl shadow-sm tracking-tight"
+              className="w-full max-w-[210px] bg-[#4A0E0E] text-white font-bold text-lg sm:text-2xl md:text-[26px] py-2.5 sm:py-3 px-3 rounded-xl shadow-sm tracking-tight flex items-center justify-center"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
-              {tenGramRate}
+              {loading ? (
+                <Skeleton.Input
+                  active
+                  size="small"
+                  style={{ width: "70%", height: 22 }}
+                />
+              ) : (
+                tenGramRate
+              )}
             </div>
           </div>
         </div>
@@ -476,7 +500,7 @@ function BullionCard({ title, variant, tolaRate, tenGramRate }: RateCardProps) {
 }
 
 export function RateCards() {
-  const { rate } = useLandingData();
+  const { rate, isRateLoading } = useLandingData();
 
   return (
     <section
@@ -489,6 +513,7 @@ export function RateCards() {
           <BullionCard
             title="Gold 24K"
             variant="gold"
+            loading={isRateLoading}
             tolaRate={formatNrs(rate.gold24K_perTola)}
             tenGramRate={formatNrs(rate.gold24K_per10Gram)}
           />
@@ -496,6 +521,7 @@ export function RateCards() {
           <BullionCard
             title="Silver"
             variant="silver"
+            loading={isRateLoading}
             tolaRate={formatNrs(rate.silver_perTola)}
             tenGramRate={formatNrs(rate.silver_per10Gram)}
           />

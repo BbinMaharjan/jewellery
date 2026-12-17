@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Skeleton } from "antd";
 import { useLandingData } from "../landing-data";
 
 function DiamondRingLogo({ className = "w-14 h-14" }: { className?: string }) {
@@ -67,7 +68,7 @@ function DiamondRingLogo({ className = "w-14 h-14" }: { className?: string }) {
 }
 
 export function Header() {
-  const { settings } = useLandingData();
+  const { settings, isSettingsLoading } = useLandingData();
   const taglineParts = settings.tagline
     .split("|")
     .map((part) => part.trim())
@@ -85,30 +86,49 @@ export function Header() {
             <DiamondRingLogo className="w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 shrink-0 transition-transform duration-300 group-hover:scale-105" />
 
             <div className="text-left sm:text-center">
-              <h1
-                className="text-lg sm:text-2xl md:text-[2.15rem] font-bold leading-tight tracking-tight text-[#4A0E0E]"
-                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-              >
-                {settings.shopName}
-              </h1>
-              <p
-                className="mt-0.5 sm:mt-1 text-[9px] sm:text-xs md:text-[13px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.28em] text-[#4A0E0E]/85"
-                style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-              >
-                {taglineParts.map((part, index) => (
-                  <React.Fragment key={`${part}-${index}`}>
-                    {index > 0 && (
-                      <>
-                        {" "}
-                        <span className="mx-0.5 sm:mx-1 text-[#D99B26]">
-                          |
-                        </span>{" "}
-                      </>
-                    )}
-                    {part}
-                  </React.Fragment>
-                ))}
-              </p>
+              {isSettingsLoading ? (
+                <div className="flex flex-col items-start gap-2 sm:items-center">
+                  <Skeleton.Input
+                    active
+                    size="large"
+                    style={{ width: 210, maxWidth: "60vw", height: 30 }}
+                  />
+                  <Skeleton.Input
+                    active
+                    size="small"
+                    style={{ width: 170, maxWidth: "60vw" }}
+                  />
+                </div>
+              ) : (
+                <>
+                  <h1
+                    className="text-lg sm:text-2xl md:text-[2.15rem] font-bold leading-tight tracking-tight text-[#4A0E0E]"
+                    style={{
+                      fontFamily: "'Playfair Display', Georgia, serif",
+                    }}
+                  >
+                    {settings.shopName}
+                  </h1>
+                  <p
+                    className="mt-0.5 sm:mt-1 text-[9px] sm:text-xs md:text-[13px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.28em] text-[#4A0E0E]/85"
+                    style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                  >
+                    {taglineParts.map((part, index) => (
+                      <React.Fragment key={`${part}-${index}`}>
+                        {index > 0 && (
+                          <>
+                            {" "}
+                            <span className="mx-0.5 sm:mx-1 text-[#D99B26]">
+                              |
+                            </span>{" "}
+                          </>
+                        )}
+                        {part}
+                      </React.Fragment>
+                    ))}
+                  </p>
+                </>
+              )}
             </div>
           </div>
 
