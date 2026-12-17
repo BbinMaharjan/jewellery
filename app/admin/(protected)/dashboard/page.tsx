@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -90,17 +90,7 @@ export default function DashboardPage() {
   const [statusFilter, setStatusFilter] = useState<
     "all" | "published" | "draft"
   >("all");
-  const [todayStrings, setTodayStrings] = useState<{
-    english: string;
-    nepali: string;
-  }>({
-    english: "Today",
-    nepali: "आज",
-  });
-
-  useEffect(() => {
-    setTodayStrings(getDateStrings(new Date()));
-  }, []);
+  const todayStrings = useMemo(() => getDateStrings(new Date()), []);
 
   const {
     data: ratesData,
@@ -138,9 +128,10 @@ export default function DashboardPage() {
     },
   });
 
-  const rates: RateEntry[] = Array.isArray(ratesData?.data)
-    ? ratesData.data
-    : [];
+  const rates = useMemo<RateEntry[]>(
+    () => (Array.isArray(ratesData?.data) ? ratesData.data : []),
+    [ratesData],
+  );
   const total: number =
     typeof ratesData?.total === "number" ? ratesData.total : rates.length;
 

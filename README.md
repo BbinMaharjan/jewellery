@@ -67,10 +67,9 @@ The public site and the admin dashboard are served by the same Next.js App Route
 | Framework            | Next.js 16 (App Router), React 19                             |
 | Language             | TypeScript                                                    |
 | Styling / UI         | Tailwind CSS 4, Ant Design, Lucide React icons                |
-| Database             | MongoDB with Mongoose (`mongoose-paginate-v2` for pagination) |
+| Database             | MongoDB with Mongoose                                         |
 | Auth                 | NextAuth / Auth.js (credentials provider, JWT), `bcryptjs`    |
 | Forms and validation | React Hook Form, Zod                                          |
-| Charts               | Recharts                                                      |
 
 ## Project Structure
 
@@ -87,7 +86,6 @@ The public site and the admin dashboard are served by the same Next.js App Route
 ├── models/                   # Mongoose models: Admin, DailyRate, ShopSettings
 ├── middleware.ts             # Admin route protection
 ├── requirements.md           # Full Software Requirements Specification (SRS)
-└── READ_ME_FIRST.txt         # Implementation summary
 ```
 
 ## Data Model

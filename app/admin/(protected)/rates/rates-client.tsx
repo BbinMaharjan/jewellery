@@ -130,9 +130,10 @@ export default function RatesClient() {
     refetchInterval: 60_000,
   });
 
-  const rates: RateEntry[] = Array.isArray(ratesData?.data)
-    ? ratesData.data
-    : [];
+  const rates = useMemo<RateEntry[]>(
+    () => (Array.isArray(ratesData?.data) ? ratesData.data : []),
+    [ratesData],
+  );
   const total: number =
     typeof ratesData?.total === "number" ? ratesData.total : rates.length;
 

@@ -171,6 +171,9 @@ export function LandingDataProvider({ children }: { children: ReactNode }) {
       }
     };
 
+    // Enable skeletons only after mount so the prerendered HTML keeps the
+    // fallback content for SEO/no-JS users.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsRateLoading(true);
     setIsSettingsLoading(true);
     void loadRate();

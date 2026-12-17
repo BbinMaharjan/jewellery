@@ -70,7 +70,7 @@ export async function PUT(request: Request) {
     } = body;
 
     // Find existing or create new
-    let settings = await ShopSettings.findOne();
+    const settings = await ShopSettings.findOne();
 
     if (settings) {
       // Update existing

@@ -12,7 +12,10 @@ async function main() {
     await connectToDatabase();
     console.log("✅ MongoDB connected successfully");
 
-    const db = require("mongoose").connection.db;
+    const db = mongoose.connection.db;
+    if (!db) {
+      throw new Error("Database connection is not ready");
+    }
     const stats = await db.stats();
 
     console.log("\n📊 MongoDB Statistics:");
