@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Button, Popconfirm, Skeleton, Tooltip, message } from "antd";
+import { Button, Skeleton, Tooltip, message } from "antd";
 import {
   CalendarDays,
   CheckCircle2,
@@ -12,11 +12,9 @@ import {
   Coins,
   ExternalLink,
   Gem,
-  Pencil,
   Plus,
   Search,
   Sparkles,
-  Trash2,
   TrendingUp,
 } from "lucide-react";
 import { getDateStrings } from "@/utils/nepali-date";
@@ -100,24 +98,6 @@ export default function DashboardPage() {
     },
     onError: () => {
       message.error("Could not publish rate");
-    },
-  });
-
-  const deleteMutation = useMutation({
-    mutationFn: async (rateId: string) => {
-      const res = await fetch(`/api/admin/rates/${rateId}`, {
-        method: "DELETE",
-        credentials: "include",
-      });
-      if (!res.ok) throw new Error("Failed to delete rate");
-      return res.json();
-    },
-    onSuccess: () => {
-      message.success("Rate entry deleted");
-      queryClient.invalidateQueries({ queryKey: ["admin-rates"] });
-    },
-    onError: () => {
-      message.error("Could not delete rate");
     },
   });
 
@@ -446,7 +426,6 @@ export default function DashboardPage() {
                     <th className="px-4 py-3.5 text-right">Silver / 10g</th>
                     <th className="px-4 py-3.5 text-center">Status</th>
                     <th className="px-4 py-3.5">Updated</th>
-                    <th className="px-6 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#F3ECE0]">
@@ -508,18 +487,6 @@ export default function DashboardPage() {
                         </td>
                         <td className="px-6 py-4">
                           <div className="flex items-center justify-end gap-1.5">
-                            <Tooltip title="Edit rate">
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  router.push(`/admin/rates/${rowId}/edit`)
-                                }
-                                className="rounded-lg p-2 text-[#4A0E0E] transition hover:bg-[#F6E6CE]"
-                              >
-                                <Pencil className="h-4 w-4" />
-                              </button>
-                            </Tooltip>
-
                             {rate.status !== "published" && (
                               <Tooltip title="Publish rate">
                                 <button
@@ -532,24 +499,6 @@ export default function DashboardPage() {
                                 </button>
                               </Tooltip>
                             )}
-
-                            <Popconfirm
-                              title="Delete this rate entry?"
-                              description="This action cannot be undone."
-                              okText="Delete"
-                              okButtonProps={{ danger: true }}
-                              onConfirm={() => deleteMutation.mutate(rowId)}
-                            >
-                              <Tooltip title="Delete rate">
-                                <button
-                                  type="button"
-                                  disabled={deleteMutation.isPending}
-                                  className="rounded-lg p-2 text-red-500 transition hover:bg-red-50 disabled:opacity-50"
-                                >
-                                  <Trash2 className="h-4 w-4" />
-                                </button>
-                              </Tooltip>
-                            </Popconfirm>
                           </div>
                         </td>
                       </tr>
