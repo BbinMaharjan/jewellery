@@ -1,18 +1,17 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Button, Skeleton, Tooltip, message } from "antd";
+import { useQuery } from "@tanstack/react-query";
+import { Button, Skeleton } from "antd";
 import {
   Clock,
-  Coins,
   ExternalLink,
-  Gem,
   Plus,
-  Search,
   Sparkles,
+  TrendingUp,
 } from "lucide-react";
 import { getDateStrings } from "@/utils/date";
 
@@ -75,50 +74,304 @@ function InsightCardSkeleton() {
   );
 }
 
+const CHART_WIDTH = 720;
+const CHART_HEIGHT = 280;
+const CHART_PAD_LEFT = 64;
+const CHART_PAD_RIGHT = 64;
+const CHART_PAD_TOP = 20;
+const CHART_PAD_BOTTOM = 42;
+const CHART_PLOT_WIDTH = CHART_WIDTH - CHART_PAD_LEFT - CHART_PAD_RIGHT;
+const CHART_PLOT_HEIGHT = CHART_HEIGHT - CHART_PAD_TOP - CHART_PAD_BOTTOM;
+
+function formatShortDate(value: string): string {
+  const parsed = new Date(value);
+  if (!Number.isNaN(parsed.getTime())) {
+    return parsed.toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+    });
+  }
+  const parts = value.replace(",", "").split(" ");
+  if (parts.length >= 2) {
+    return `${parts[0].slice(0, 3)} ${parts[1]}`;
+  }
+  return value;
+}
+
+function formatAxisValue(value: number): string {
+  if (value >= 100000) return `${(value / 1000).toFixed(0)}k`;
+  if (value >= 1000) return `${(value / 1000).toFixed(2)}k`;
+  return Math.round(value).toLocaleString("en-US");
+}
+
+function getAxisRange(values: number[]): { min: number; max: number } {
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const span = max - min;
+  const padding = span > 0 ? span * 0.15 : Math.max(max * 0.02, 1);
+  return { min: min - padding, max: max + padding };
+}
+
+function WeeklyRateChart({
+  rates,
+  isLoading,
+}: {
+  rates: RateEntry[];
+  isLoading: boolean;
+}) {
+  const weekRates = useMemo(() => {
+    const published = rates.filter((rate) => rate.status === "published");
+    const source = published.length > 0 ? published : rates;
+    return [...source]
+      .sort((a, b) => toTimestamp(a.rateKey) - toTimestamp(b.rateKey))
+      .slice(-7);
+  }, [rates]);
+
+  if (isLoading) {
+    return (
+      <section className="rounded-2xl border border-[#E8DEC8] bg-white p-5 shadow-sm sm:p-6">
+        <div className="mb-4 flex items-center gap-2">
+          <TrendingUp className="h-5 w-5 text-[#B87D14]" />
+          <h2 className="font-serif text-xl font-bold text-[#3A0A08]">
+            Weekly Rate Trend
+          </h2>
+        </div>
+        <Skeleton active paragraph={{ rows: 6 }} />
+      </section>
+    );
+  }
+
+  if (weekRates.length === 0) {
+    return (
+      <section className="rounded-2xl border border-[#E8DEC8] bg-white p-5 shadow-sm sm:p-6">
+        <div className="mb-2 flex items-center gap-2">
+          <TrendingUp className="h-5 w-5 text-[#B87D14]" />
+          <h2 className="font-serif text-xl font-bold text-[#3A0A08]">
+            Weekly Rate Trend
+          </h2>
+        </div>
+        <p className="py-12 text-center text-sm text-stone-500">
+          No published rate history available for the weekly trend yet.
+        </p>
+      </section>
+    );
+  }
+
+  const goldValues = weekRates.map((rate) => rate.gold24K_perTola);
+  const silverValues = weekRates.map((rate) => rate.silver_perTola);
+  const goldRange = getAxisRange(goldValues);
+  const silverRange = getAxisRange(silverValues);
+  const pointCount = weekRates.length;
+
+  const xFor = (index: number) =>
+    pointCount === 1
+      ? CHART_PAD_LEFT + CHART_PLOT_WIDTH / 2
+      : CHART_PAD_LEFT + (index / (pointCount - 1)) * CHART_PLOT_WIDTH;
+
+  const yFor = (value: number, range: { min: number; max: number }) =>
+    CHART_PAD_TOP +
+    (1 - (value - range.min) / (range.max - range.min)) * CHART_PLOT_HEIGHT;
+
+  const buildLinePath = (
+    values: number[],
+    range: { min: number; max: number },
+  ) =>
+    values
+      .map(
+        (value, index) =>
+          `${index === 0 ? "M" : "L"} ${xFor(index).toFixed(1)} ${yFor(value, range).toFixed(1)}`,
+      )
+      .join(" ");
+
+  const buildAreaPath = (
+    values: number[],
+    range: { min: number; max: number },
+  ) => {
+    if (values.length < 2) return "";
+    const baseline = CHART_PAD_TOP + CHART_PLOT_HEIGHT;
+    return `${buildLinePath(values, range)} L ${xFor(values.length - 1).toFixed(1)} ${baseline} L ${xFor(0).toFixed(1)} ${baseline} Z`;
+  };
+
+  const goldLinePath = buildLinePath(goldValues, goldRange);
+  const silverLinePath = buildLinePath(silverValues, silverRange);
+  const goldAreaPath = buildAreaPath(goldValues, goldRange);
+  const silverAreaPath = buildAreaPath(silverValues, silverRange);
+  const latest = weekRates[pointCount - 1];
+  const gridSteps = [0, 1, 2, 3, 4];
+
+  return (
+    <section className="rounded-2xl border border-[#E8DEC8] bg-white p-5 shadow-sm sm:p-6">
+      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div className="flex items-center gap-2">
+            <TrendingUp className="h-5 w-5 text-[#B87D14]" />
+            <h2 className="font-serif text-xl font-bold text-[#3A0A08]">
+              Weekly Rate Trend
+            </h2>
+          </div>
+          <p className="mt-0.5 text-xs text-stone-500">
+            Gold 24K and Silver per Tola over the last {pointCount}{" "}
+            {pointCount === 1 ? "entry" : "entries"}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4 text-xs font-medium">
+          <span className="inline-flex items-center gap-2 text-stone-600">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#C9932C]" />
+            Gold 24K
+            <strong className="tabular-nums text-[#8A611C]">
+              {formatNrs(latest.gold24K_perTola)}
+            </strong>
+          </span>
+          <span className="inline-flex items-center gap-2 text-stone-600">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#64748B]" />
+            Silver
+            <strong className="tabular-nums text-slate-700">
+              {formatNrs(latest.silver_perTola)}
+            </strong>
+          </span>
+        </div>
+      </div>
+
+      <div className="overflow-x-auto">
+        <svg
+          viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
+          role="img"
+          aria-label="Weekly Gold 24K and Silver rate trend per Tola"
+          className="h-auto w-full min-w-[560px]"
+        >
+          <defs>
+            <linearGradient id="goldTrendArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#D99B26" stopOpacity="0.28" />
+              <stop offset="100%" stopColor="#D99B26" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="silverTrendArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#64748B" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="#64748B" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+
+          {gridSteps.map((step) => {
+            const ratio = step / 4;
+            const y = CHART_PAD_TOP + ratio * CHART_PLOT_HEIGHT;
+            const goldValue =
+              goldRange.max - ratio * (goldRange.max - goldRange.min);
+            const silverValue =
+              silverRange.max - ratio * (silverRange.max - silverRange.min);
+            return (
+              <g key={step}>
+                <line
+                  x1={CHART_PAD_LEFT}
+                  y1={y}
+                  x2={CHART_WIDTH - CHART_PAD_RIGHT}
+                  y2={y}
+                  stroke="#EFE7D6"
+                  strokeWidth="1"
+                />
+                <text
+                  x={CHART_PAD_LEFT - 8}
+                  y={y + 4}
+                  textAnchor="end"
+                  fill="#8A611C"
+                  fontSize="11"
+                >
+                  {formatAxisValue(goldValue)}
+                </text>
+                <text
+                  x={CHART_WIDTH - CHART_PAD_RIGHT + 8}
+                  y={y + 4}
+                  textAnchor="start"
+                  fill="#64748B"
+                  fontSize="11"
+                >
+                  {formatAxisValue(silverValue)}
+                </text>
+              </g>
+            );
+          })}
+
+          {goldAreaPath && (
+            <path d={goldAreaPath} fill="url(#goldTrendArea)" />
+          )}
+          {silverAreaPath && (
+            <path d={silverAreaPath} fill="url(#silverTrendArea)" />
+          )}
+
+          <path
+            d={goldLinePath}
+            fill="none"
+            stroke="#C9932C"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d={silverLinePath}
+            fill="none"
+            stroke="#64748B"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+
+          {weekRates.map((rate, index) => {
+            const x = xFor(index);
+            const goldY = yFor(rate.gold24K_perTola, goldRange);
+            const silverY = yFor(rate.silver_perTola, silverRange);
+            return (
+              <g key={`point-${String(rate.rateKey)}-${index}`}>
+                <circle
+                  cx={x}
+                  cy={goldY}
+                  r="4"
+                  fill="#FFFFFF"
+                  stroke="#C9932C"
+                  strokeWidth="2.5"
+                >
+                  <title>{`${rate.adDateLabel} Gold 24K: ${formatNrs(rate.gold24K_perTola)}`}</title>
+                </circle>
+                <circle
+                  cx={x}
+                  cy={silverY}
+                  r="4"
+                  fill="#FFFFFF"
+                  stroke="#64748B"
+                  strokeWidth="2.5"
+                >
+                  <title>{`${rate.adDateLabel} Silver: ${formatNrs(rate.silver_perTola)}`}</title>
+                </circle>
+                <text
+                  x={x}
+                  y={CHART_HEIGHT - 14}
+                  textAnchor="middle"
+                  fill="#78716C"
+                  fontSize="11"
+                >
+                  {formatShortDate(rate.adDateLabel)}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    </section>
+  );
+}
+
 export default function DashboardPage() {
   const router = useRouter();
-  const queryClient = useQueryClient();
-
-  const [searchQuery, setSearchQuery] = useState("");
-  const [statusFilter, setStatusFilter] = useState<
-    "all" | "published" | "draft"
-  >("all");
   const todayStrings = useMemo(() => getDateStrings(new Date()), []);
 
-  const {
-    data: ratesData,
-    isLoading,
-    isError,
-  } = useQuery({
+  const { data: ratesData, isLoading } = useQuery({
     queryKey: ["admin-rates"],
     queryFn: async () => {
-      const res = await fetch("/api/admin/rates", {
+      const res = await fetch("/api/admin/rates?limit=100", {
         credentials: "include",
       });
       if (!res.ok) throw new Error("Failed to fetch rates");
       return res.json();
     },
     refetchInterval: 60_000,
-  });
-
-  const publishMutation = useMutation({
-    mutationFn: async (rateId: string) => {
-      const res = await fetch(`/api/admin/rates/${rateId}/status`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ status: "published" }),
-      });
-      if (!res.ok) throw new Error("Failed to publish rate");
-      return res.json();
-    },
-    onSuccess: () => {
-      message.success("Rate published to landing page");
-      queryClient.invalidateQueries({ queryKey: ["admin-rates"] });
-    },
-    onError: () => {
-      message.error("Could not publish rate");
-    },
   });
 
   const rates = useMemo<RateEntry[]>(
@@ -141,17 +394,6 @@ export default function DashboardPage() {
         .sort((a, b) => toTimestamp(b.rateKey) - toTimestamp(a.rateKey))[0],
     [rates],
   );
-
-  const filteredRates = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return rates.filter((rate) => {
-      const matchesStatus =
-        statusFilter === "all" || rate.status === statusFilter;
-      const matchesSearch =
-        !q || rate.adDateLabel.toLowerCase().includes(q);
-      return matchesStatus && matchesSearch;
-    });
-  }, [rates, searchQuery, statusFilter]);
 
   const { english } = todayStrings;
 
@@ -229,9 +471,13 @@ export default function DashboardPage() {
                   Per Tola (11.664 g)
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-[#B87D14]">
-                <Coins className="h-5 w-5" />
-              </div>
+              <Image
+                src="/images/gold-bar.png"
+                alt="Gold bars"
+                width={1376}
+                height={768}
+                className="h-14 w-auto shrink-0 object-contain drop-shadow-[0_4px_8px_rgba(74,14,14,0.18)]"
+              />
             </div>
             <p className="mt-5 font-serif text-2xl font-bold tabular-nums text-[#3A0A08] sm:text-3xl">
               {formatNrs(activeGoldTola)}
@@ -257,9 +503,13 @@ export default function DashboardPage() {
                   Per Tola (11.664 g)
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
-                <Gem className="h-5 w-5" />
-              </div>
+              <Image
+                src="/images/sliver-bar.png"
+                alt="Silver bars"
+                width={1376}
+                height={768}
+                className="h-14 w-auto shrink-0 object-contain drop-shadow-[0_4px_8px_rgba(74,14,14,0.18)]"
+              />
             </div>
             <p className="mt-5 font-serif text-2xl font-bold tabular-nums text-[#2B1412] sm:text-3xl">
               {formatNrs(activeSilverTola)}
@@ -276,6 +526,8 @@ export default function DashboardPage() {
             </>
           )}
         </section>
+
+        <WeeklyRateChart rates={rates} isLoading={isLoading} />
 
         {/* Secondary Insights Strip */}
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -330,173 +582,6 @@ export default function DashboardPage() {
           )}
         </section>
 
-        {/* Recent Rate Entries Table Card */}
-        <section className="overflow-hidden rounded-2xl border border-[#E8DEC8] bg-white shadow-sm">
-          <div className="flex flex-col gap-4 border-b border-[#EFE7D6] px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="font-serif text-xl font-bold text-[#3A0A08]">
-                Recent Rate Entries
-              </h2>
-              {isLoading ? (
-                <Skeleton.Input
-                  active
-                  size="small"
-                  className="mt-1.5"
-                  style={{ width: 150 }}
-                />
-              ) : (
-                <p className="mt-0.5 text-xs text-stone-500">
-                  Showing {filteredRates.length} of {total} daily market logs
-                </p>
-              )}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              {/* Search Input */}
-              <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-400" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search AD date..."
-                  className="w-52 rounded-xl border border-stone-200 bg-[#FAF8F4] py-2 pl-9 pr-3 text-sm text-stone-800 placeholder:text-stone-400 focus:border-[#C9932C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9932C]/20"
-                />
-              </div>
-
-              {/* Filter Pills */}
-              <div className="inline-flex rounded-xl border border-stone-200 bg-[#FAF8F4] p-1">
-                {(["all", "published", "draft"] as const).map((tab) => (
-                  <button
-                    key={tab}
-                    type="button"
-                    onClick={() => setStatusFilter(tab)}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition ${
-                      statusFilter === tab
-                        ? "bg-[#4A0E0E] text-white shadow-xs"
-                        : "text-stone-600 hover:text-[#4A0E0E]"
-                    }`}
-                  >
-                    {tab}
-                  </button>
-                ))}
-              </div>
-
-              <Link
-                href="/admin/rates"
-                className="text-sm font-semibold text-[#4A0E0E] transition hover:text-[#C9932C]"
-              >
-                Manage All →
-              </Link>
-            </div>
-          </div>
-
-          {isLoading ? (
-            <div className="p-6">
-              <Skeleton active paragraph={{ rows: 5 }} />
-            </div>
-          ) : isError ? (
-            <div className="py-12 text-center text-sm text-red-600">
-              Failed to load rate entries. Please refresh the page.
-            </div>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-[#EFE7D6] text-sm">
-                <thead>
-                  <tr className="bg-[#FBF8F1] text-left text-xs font-semibold uppercase tracking-wider text-stone-500">
-                    <th className="px-6 py-3.5">Date (AD)</th>
-                    <th className="px-4 py-3.5 text-right">Gold / Tola</th>
-                    <th className="px-4 py-3.5 text-right">Silver / Tola</th>
-                    <th className="px-4 py-3.5 text-center">Status</th>
-                    <th className="px-4 py-3.5">Updated</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#F3ECE0]">
-                  {filteredRates.map((rate) => {
-                    const rowId = rate.id || rate._id || String(rate.rateKey);
-                    const updatedDate = new Date(
-                      rate.updatedAt || rate.createdAt,
-                    );
-
-                    return (
-                      <tr
-                        key={rowId}
-                        className="transition-colors hover:bg-[#FAF6EE]/80"
-                      >
-                        <td className="px-6 py-4">
-                          <p className="font-semibold text-[#3A0A08]">
-                            {rate.adDateLabel}
-                          </p>
-                        </td>
-                        <td className="px-4 py-4 text-right font-semibold tabular-nums text-[#8A611C]">
-                          {formatNrs(rate.gold24K_perTola)}
-                        </td>
-                        <td className="px-4 py-4 text-right font-semibold tabular-nums text-slate-700">
-                          {formatNrs(rate.silver_perTola)}
-                        </td>
-                        <td className="px-4 py-4 text-center">
-                          <span
-                            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
-                              rate.status === "published"
-                                ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
-                                : "bg-amber-50 text-amber-700 ring-1 ring-amber-200"
-                            }`}
-                          >
-                            <span
-                              className={`h-1.5 w-1.5 rounded-full ${
-                                rate.status === "published"
-                                  ? "bg-emerald-500"
-                                  : "bg-amber-500"
-                              }`}
-                            />
-                            {rate.status === "published"
-                              ? "Published"
-                              : "Draft"}
-                          </span>
-                        </td>
-                        <td className="px-4 py-4 text-xs text-stone-500">
-                          {Number.isNaN(updatedDate.getTime())
-                            ? "—"
-                            : updatedDate.toLocaleDateString("en-NP")}
-                        </td>
-                        <td className="px-6 py-4">
-                          <div className="flex items-center justify-end gap-1.5">
-                            {rate.status !== "published" && (
-                              <Tooltip title="Publish rate">
-                                <button
-                                  type="button"
-                                  disabled={publishMutation.isPending}
-                                  onClick={() => publishMutation.mutate(rowId)}
-                                  className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-50 disabled:opacity-50"
-                                >
-                                  Publish
-                                </button>
-                              </Tooltip>
-                            )}
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-
-                  {filteredRates.length === 0 && (
-                    <tr>
-                      <td colSpan={6} className="py-12 text-center">
-                        <p className="font-medium text-stone-600">
-                          No rate entries found
-                        </p>
-                        <p className="mt-1 text-xs text-stone-400">
-                          Try clearing your search filter or add a new daily
-                          rate.
-                        </p>
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </section>
       </main>
     </div>
   );
