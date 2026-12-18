@@ -8,9 +8,7 @@ export interface IDailyRate {
   bsDateLabel: string;
   bsWeekday: string;
   gold24K_perTola: number;
-  gold24K_per10Gram: number;
   silver_perTola: number;
-  silver_per10Gram: number;
   status: "published" | "draft";
   remarks?: string;
   createdAt: Date;
@@ -27,9 +25,7 @@ const DailyRateSchema = new Schema<IDailyRate, DailyRateModel>(
     bsDateLabel: { type: String, required: true, trim: true },
     bsWeekday: { type: String, required: true, trim: true },
     gold24K_perTola: { type: Number, required: true, min: 1 },
-    gold24K_per10Gram: { type: Number, required: true, min: 1 },
     silver_perTola: { type: Number, required: true, min: 1 },
-    silver_per10Gram: { type: Number, required: true, min: 1 },
     status: { type: String, enum: ["published", "draft"], default: "draft" },
     remarks: { type: String, trim: true },
   },

@@ -11,9 +11,7 @@ import {
 
 export interface TodayRate {
   gold24K_perTola: number;
-  gold24K_per10Gram: number;
   silver_perTola: number;
-  silver_per10Gram: number;
   adDateLabel: string;
   adWeekday: string;
   bsDateLabel: string;
@@ -33,9 +31,7 @@ export interface ShopSettingsData {
 
 export const DEFAULT_TODAY_RATE: TodayRate = {
   gold24K_perTola: 196200,
-  gold24K_per10Gram: 168500,
   silver_perTola: 2150,
-  silver_per10Gram: 1842,
   adDateLabel: "",
   adWeekday: "",
   bsDateLabel: "",
@@ -109,17 +105,9 @@ export function LandingDataProvider({ children }: { children: ReactNode }) {
             data.gold24K_perTola,
             DEFAULT_TODAY_RATE.gold24K_perTola,
           ),
-          gold24K_per10Gram: asPositiveNumber(
-            data.gold24K_per10Gram,
-            DEFAULT_TODAY_RATE.gold24K_per10Gram,
-          ),
           silver_perTola: asPositiveNumber(
             data.silver_perTola,
             DEFAULT_TODAY_RATE.silver_perTola,
-          ),
-          silver_per10Gram: asPositiveNumber(
-            data.silver_per10Gram,
-            DEFAULT_TODAY_RATE.silver_per10Gram,
           ),
           adDateLabel: asNonEmptyString(data.adDateLabel, ""),
           adWeekday: asNonEmptyString(data.adWeekday, ""),

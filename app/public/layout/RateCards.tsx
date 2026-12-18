@@ -394,7 +394,6 @@ interface RateCardProps {
   title: string;
   variant: "gold" | "silver";
   tolaRate: string;
-  tenGramRate: string;
   loading?: boolean;
 }
 
@@ -402,7 +401,6 @@ function BullionCard({
   title,
   variant,
   tolaRate,
-  tenGramRate,
   loading = false,
 }: RateCardProps) {
   const isGold = variant === "gold";
@@ -445,9 +443,9 @@ function BullionCard({
 
       {/* Bottom White Rate Body */}
       <div className="px-4 sm:px-6 pt-3 pb-5 sm:pb-6 bg-white">
-        <div className="grid grid-cols-2 items-center divide-x divide-[#D5C3A8]">
-          {/* Left Column: Per Tola */}
-          <div className="pr-3 sm:pr-5 flex flex-col items-center text-center">
+        <div className="flex justify-center">
+          {/* Per Tola */}
+          <div className="flex flex-col items-center text-center">
             <p
               className="text-xs sm:text-sm md:text-[15px] font-bold text-[#4A0E0E] mb-2.5"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
@@ -466,30 +464,6 @@ function BullionCard({
                 />
               ) : (
                 tolaRate
-              )}
-            </div>
-          </div>
-
-          {/* Right Column: Per 10 Grams */}
-          <div className="pl-3 sm:pl-5 flex flex-col items-center text-center">
-            <p
-              className="text-xs sm:text-sm md:text-[15px] font-bold text-[#4A0E0E] mb-2.5"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-            >
-              Per 10 Grams
-            </p>
-            <div
-              className="w-full max-w-[210px] bg-[#4A0E0E] text-white font-bold text-lg sm:text-2xl md:text-[26px] py-2.5 sm:py-3 px-3 rounded-xl shadow-sm tracking-tight flex items-center justify-center"
-              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-            >
-              {loading ? (
-                <Skeleton.Input
-                  active
-                  size="small"
-                  style={{ width: "70%", height: 22 }}
-                />
-              ) : (
-                tenGramRate
               )}
             </div>
           </div>
@@ -515,7 +489,6 @@ export function RateCards() {
             variant="gold"
             loading={isRateLoading}
             tolaRate={formatNrs(rate.gold24K_perTola)}
-            tenGramRate={formatNrs(rate.gold24K_per10Gram)}
           />
 
           <BullionCard
@@ -523,7 +496,6 @@ export function RateCards() {
             variant="silver"
             loading={isRateLoading}
             tolaRate={formatNrs(rate.silver_perTola)}
-            tenGramRate={formatNrs(rate.silver_per10Gram)}
           />
         </div>
       </div>

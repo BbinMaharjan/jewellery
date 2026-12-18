@@ -13,8 +13,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "D Square Jewellers",
-  description: "Today's gold and silver rates.",
+  title: "D Square Jewellers | Gold, Silver & Diamonds",
+  description: "Daily Gold 24K and Silver market rates in Kirtipur, Kathmandu.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/logo.png", type: "image/png" },
+    ],
+    apple: "/logo.png",
+  },
 };
 
 import { QueryProvider } from "@/components/providers/query-provider";

@@ -95,7 +95,7 @@ The public site and the admin dashboard are served by the same Next.js App Route
 </p>
 
 - **admins**: administrator accounts with bcrypt-hashed passwords and a role.
-- **dailyRates**: one record per calendar date (unique), holding gold 24K/22K and silver prices per Tola and per 10 Gram, a `draft` / `published` status, remarks and the creating admin.
+- **dailyRates**: one record per calendar date (unique), holding gold 24K and silver prices per Tola, a `draft` / `published` status, remarks and the creating admin.
 - **shopSettings**: a single document with shop name, address, phone, email, social URLs and about text.
 
 ## Getting Started

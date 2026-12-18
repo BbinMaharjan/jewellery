@@ -5,9 +5,7 @@ import { getDateStrings, getRateDateLabels } from "@/utils/nepali-date";
 
 const DEFAULT_RATES = {
   gold24K_perTola: 196200,
-  gold24K_per10Gram: 168500,
   silver_perTola: 2150,
-  silver_per10Gram: 1842,
 };
 
 function buildFallbackRate(date: Date, status: string) {
@@ -62,9 +60,7 @@ export async function GET() {
     return NextResponse.json({
       data: {
         gold24K_perTola: rate.gold24K_perTola,
-        gold24K_per10Gram: rate.gold24K_per10Gram,
         silver_perTola: rate.silver_perTola,
-        silver_per10Gram: rate.silver_per10Gram,
         rateKey: rate.rateKey,
         adDateLabel: rate.adDateLabel,
         adWeekday: rate.adWeekday,

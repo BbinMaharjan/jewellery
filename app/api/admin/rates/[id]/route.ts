@@ -32,9 +32,7 @@ export async function PUT(request: Request, { params }: RouteParams) {
       bsDateLabel,
       bsWeekday,
       gold24K_perTola,
-      gold24K_per10Gram,
       silver_perTola,
-      silver_per10Gram,
       status,
       remarks,
     } = body;
@@ -46,9 +44,7 @@ export async function PUT(request: Request, { params }: RouteParams) {
       !bsDateLabel ||
       !bsWeekday ||
       gold24K_perTola === undefined ||
-      gold24K_per10Gram === undefined ||
-      silver_perTola === undefined ||
-      silver_per10Gram === undefined
+      silver_perTola === undefined
     ) {
       return NextResponse.json(
         { error: "All required fields must be provided" },
@@ -57,19 +53,13 @@ export async function PUT(request: Request, { params }: RouteParams) {
     }
 
     const parsedGoldTola = Number(gold24K_perTola);
-    const parsedGold10g = Number(gold24K_per10Gram);
     const parsedSilverTola = Number(silver_perTola);
-    const parsedSilver10g = Number(silver_per10Gram);
 
     if (
       !Number.isFinite(parsedGoldTola) ||
       parsedGoldTola < 1 ||
-      !Number.isFinite(parsedGold10g) ||
-      parsedGold10g < 1 ||
       !Number.isFinite(parsedSilverTola) ||
-      parsedSilverTola < 1 ||
-      !Number.isFinite(parsedSilver10g) ||
-      parsedSilver10g < 1
+      parsedSilverTola < 1
     ) {
       return NextResponse.json(
         { error: "All rate values must be positive numbers" },
@@ -110,9 +100,7 @@ export async function PUT(request: Request, { params }: RouteParams) {
         bsDateLabel,
         bsWeekday,
         gold24K_perTola: parsedGoldTola,
-        gold24K_per10Gram: parsedGold10g,
         silver_perTola: parsedSilverTola,
-        silver_per10Gram: parsedSilver10g,
         status: status === "published" ? "published" : "draft",
         remarks,
       },

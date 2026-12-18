@@ -7,7 +7,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button, Skeleton, Tooltip, message } from "antd";
 import {
   CalendarDays,
-  CheckCircle2,
   Clock,
   Coins,
   ExternalLink,
@@ -15,7 +14,6 @@ import {
   Plus,
   Search,
   Sparkles,
-  TrendingUp,
 } from "lucide-react";
 import { getDateStrings } from "@/utils/nepali-date";
 
@@ -28,9 +26,7 @@ interface RateEntry {
   bsDateLabel: string;
   bsWeekday: string;
   gold24K_perTola: number;
-  gold24K_per10Gram: number;
   silver_perTola: number;
-  silver_per10Gram: number;
   status: "published" | "draft";
   createdAt: string | Date;
   updatedAt?: string | Date;
@@ -165,10 +161,7 @@ export default function DashboardPage() {
   const { english, nepali } = todayStrings;
 
   const activeGoldTola = latestPublishedRate?.gold24K_perTola ?? 196200;
-  const activeGold10g = latestPublishedRate?.gold24K_per10Gram ?? 168500;
   const activeSilverTola = latestPublishedRate?.silver_perTola ?? 2150;
-  const activeSilver10g = latestPublishedRate?.silver_per10Gram ?? 1842;
-  const activeAdDate = latestPublishedRate?.adDateLabel ?? english;
   const activeBsDate = latestPublishedRate?.bsDateLabel ?? nepali;
 
   return (
@@ -227,9 +220,9 @@ export default function DashboardPage() {
 
       <main className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
         {/* Metallic Gold & Silver KPI Grid */}
-        <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <section className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           {isLoading ? (
-            Array.from({ length: 4 }).map((_, index) => (
+            Array.from({ length: 2 }).map((_, index) => (
               <KpiCardSkeleton key={index} />
             ))
           ) : (
@@ -255,32 +248,6 @@ export default function DashboardPage() {
             </p>
             <div className="mt-4 flex items-center justify-between border-t border-amber-100 pt-3 text-xs text-stone-500">
               <span>Active: {activeBsDate}</span>
-              <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                {latestPublishedRate ? "Live" : "Fallback"}
-              </span>
-            </div>
-          </div>
-
-          {/* Gold 24K Per 10 Grams */}
-          <div className="group relative overflow-hidden rounded-2xl border border-[#E5C67E] bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
-            <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#C9932C] via-[#F2C96B] to-[#B87D14]" />
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#8A611C]">
-                  Gold 24K
-                </p>
-                <p className="mt-0.5 text-xs text-stone-500">Per 10 Grams</p>
-              </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-100 text-[#B87D14]">
-                <TrendingUp className="h-5 w-5" />
-              </div>
-            </div>
-            <p className="mt-5 font-serif text-2xl font-bold tabular-nums text-[#3A0A08] sm:text-3xl">
-              {formatNrs(activeGold10g)}
-            </p>
-            <div className="mt-4 flex items-center justify-between border-t border-amber-100 pt-3 text-xs text-stone-500">
-              <span>Active: {activeAdDate}</span>
               <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 {latestPublishedRate ? "Live" : "Fallback"}
@@ -316,31 +283,6 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          {/* Silver Per 10 Grams */}
-          <div className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
-            <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-slate-500 via-slate-300 to-slate-400" />
-            <div className="flex items-start justify-between">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-widest text-slate-600">
-                  Silver
-                </p>
-                <p className="mt-0.5 text-xs text-stone-500">Per 10 Grams</p>
-              </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-600">
-                <CheckCircle2 className="h-5 w-5" />
-              </div>
-            </div>
-            <p className="mt-5 font-serif text-2xl font-bold tabular-nums text-[#2B1412] sm:text-3xl">
-              {formatNrs(activeSilver10g)}
-            </p>
-            <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-stone-500">
-              <span>Active: {activeAdDate}</span>
-              <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                {latestPublishedRate ? "Live" : "Fallback"}
-              </span>
-            </div>
-          </div>
             </>
           )}
         </section>
@@ -474,9 +416,7 @@ export default function DashboardPage() {
                   <tr className="bg-[#FBF8F1] text-left text-xs font-semibold uppercase tracking-wider text-stone-500">
                     <th className="px-6 py-3.5">Date (AD / BS)</th>
                     <th className="px-4 py-3.5 text-right">Gold / Tola</th>
-                    <th className="px-4 py-3.5 text-right">Gold / 10g</th>
                     <th className="px-4 py-3.5 text-right">Silver / Tola</th>
-                    <th className="px-4 py-3.5 text-right">Silver / 10g</th>
                     <th className="px-4 py-3.5 text-center">Status</th>
                     <th className="px-4 py-3.5">Updated</th>
                   </tr>
@@ -504,14 +444,8 @@ export default function DashboardPage() {
                         <td className="px-4 py-4 text-right font-semibold tabular-nums text-[#8A611C]">
                           {formatNrs(rate.gold24K_perTola)}
                         </td>
-                        <td className="px-4 py-4 text-right tabular-nums text-stone-700">
-                          {formatNrs(rate.gold24K_per10Gram)}
-                        </td>
                         <td className="px-4 py-4 text-right font-semibold tabular-nums text-slate-700">
                           {formatNrs(rate.silver_perTola)}
-                        </td>
-                        <td className="px-4 py-4 text-right tabular-nums text-stone-700">
-                          {formatNrs(rate.silver_per10Gram)}
                         </td>
                         <td className="px-4 py-4 text-center">
                           <span
@@ -560,7 +494,7 @@ export default function DashboardPage() {
 
                   {filteredRates.length === 0 && (
                     <tr>
-                      <td colSpan={8} className="py-12 text-center">
+                      <td colSpan={6} className="py-12 text-center">
                         <p className="font-medium text-stone-600">
                           No rate entries found
                         </p>

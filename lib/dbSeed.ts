@@ -81,9 +81,7 @@ async function seed() {
       bsDateLabel: labels?.bsDateLabel ?? dateStrings.nepali,
       bsWeekday: labels?.bsWeekday ?? "",
       gold24K_perTola: 196200,
-      gold24K_per10Gram: 168500,
       silver_perTola: 2150,
-      silver_per10Gram: 1842,
       status: "published",
       remarks: "Initial sample rate",
     });

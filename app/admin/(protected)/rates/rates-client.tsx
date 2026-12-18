@@ -42,9 +42,7 @@ interface RateEntry {
   bsDateLabel: string;
   bsWeekday: string;
   gold24K_perTola: number;
-  gold24K_per10Gram: number;
   silver_perTola: number;
-  silver_per10Gram: number;
   status: "published" | "draft";
   remarks?: string;
   createdAt: string | Date;
@@ -58,13 +56,7 @@ const rateFormSchema = z.object({
   bsDateLabel: z.string().min(1, "BS date label is required"),
   bsWeekday: z.string().min(1, "BS weekday is required"),
   gold24K_perTola: z.string().regex(/^\d+$/, "Must be a positive whole number"),
-  gold24K_per10Gram: z
-    .string()
-    .regex(/^\d+$/, "Must be a positive whole number"),
   silver_perTola: z.string().regex(/^\d+$/, "Must be a positive whole number"),
-  silver_per10Gram: z
-    .string()
-    .regex(/^\d+$/, "Must be a positive whole number"),
   status: z.enum(["published", "draft"]),
   remarks: z.string().optional(),
 });
@@ -90,9 +82,7 @@ function buildDefaultFormValues(): RateFormValues {
     bsDateLabel: labels?.bsDateLabel ?? "",
     bsWeekday: labels?.bsWeekday ?? "",
     gold24K_perTola: "196200",
-    gold24K_per10Gram: "168500",
     silver_perTola: "2150",
-    silver_per10Gram: "1842",
     status: "published",
     remarks: "",
   };
@@ -176,9 +166,7 @@ export default function RatesClient() {
         bsDateLabel: labels?.bsDateLabel || editingRate.bsDateLabel,
         bsWeekday: labels?.bsWeekday || editingRate.bsWeekday,
         gold24K_perTola: String(editingRate.gold24K_perTola),
-        gold24K_per10Gram: String(editingRate.gold24K_per10Gram),
         silver_perTola: String(editingRate.silver_perTola),
-        silver_per10Gram: String(editingRate.silver_per10Gram),
         status: editingRate.status,
         remarks: editingRate.remarks ?? "",
       });
@@ -202,9 +190,7 @@ export default function RatesClient() {
       const payload = {
         ...data,
         gold24K_perTola: Number(data.gold24K_perTola),
-        gold24K_per10Gram: Number(data.gold24K_per10Gram),
         silver_perTola: Number(data.silver_perTola),
-        silver_per10Gram: Number(data.silver_per10Gram),
       };
 
       const isEdit = formMode === "edit" && editingRate;
@@ -351,15 +337,6 @@ export default function RatesClient() {
       ),
     },
     {
-      title: "Gold / 10g",
-      dataIndex: "gold24K_per10Gram",
-      key: "gold24K_per10Gram",
-      align: "right",
-      render: (val: number) => (
-        <span className="tabular-nums text-stone-700">{formatNrs(val)}</span>
-      ),
-    },
-    {
       title: "Silver / Tola",
       dataIndex: "silver_perTola",
       key: "silver_perTola",
@@ -368,15 +345,6 @@ export default function RatesClient() {
         <span className="font-semibold tabular-nums text-slate-700">
           {formatNrs(val)}
         </span>
-      ),
-    },
-    {
-      title: "Silver / 10g",
-      dataIndex: "silver_per10Gram",
-      key: "silver_per10Gram",
-      align: "right",
-      render: (val: number) => (
-        <span className="tabular-nums text-stone-700">{formatNrs(val)}</span>
       ),
     },
     {
@@ -825,24 +793,6 @@ export default function RatesClient() {
 
               <div>
                 <label className="mb-1 block text-xs font-medium text-[#4A0E0E]">
-                  Gold 24K / 10 Grams (NRs.)
-                </label>
-                <Controller
-                  name="gold24K_per10Gram"
-                  control={control}
-                  render={({ field }) => (
-                    <AntdInput {...field} type="number" min={1} />
-                  )}
-                />
-                {errors.gold24K_per10Gram && (
-                  <p className="mt-1 text-xs text-red-600">
-                    {errors.gold24K_per10Gram.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label className="mb-1 block text-xs font-medium text-[#4A0E0E]">
                   Silver / Tola (NRs.)
                 </label>
                 <Controller
@@ -855,24 +805,6 @@ export default function RatesClient() {
                 {errors.silver_perTola && (
                   <p className="mt-1 text-xs text-red-600">
                     {errors.silver_perTola.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label className="mb-1 block text-xs font-medium text-[#4A0E0E]">
-                  Silver / 10 Grams (NRs.)
-                </label>
-                <Controller
-                  name="silver_per10Gram"
-                  control={control}
-                  render={({ field }) => (
-                    <AntdInput {...field} type="number" min={1} />
-                  )}
-                />
-                {errors.silver_per10Gram && (
-                  <p className="mt-1 text-xs text-red-600">
-                    {errors.silver_per10Gram.message}
                   </p>
                 )}
               </div>
