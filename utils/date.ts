@@ -1,43 +1,6 @@
 /**
- * Nepali (Bikram Sambat) date helpers backed by `nepali-date-converter`
- * for accurate AD <-> BS conversions.
+ * Date helpers for formatting and parsing Gregorian (AD) dates.
  */
-
-import NepaliDate from "nepali-date-converter";
-
-// Nepali month names in Nepali script, indexed by BS month (0 = Baishakh).
-const NEPALI_MONTHS = [
-  "बैशाख",
-  "जेठ",
-  "असार",
-  "श्रावण",
-  "भाद्र",
-  "आश्विन",
-  "कार्तिक",
-  "मंसिर",
-  "पौष",
-  "माघ",
-  "फाल्गुण",
-  "चैत्र",
-] as const;
-
-// Nepali weekdays starting from Sunday.
-export const NEPALI_WEEKDAYS = [
-  "आइतबार",
-  "सोमबार",
-  "मंगलबार",
-  "बुधबार",
-  "बिहिबार",
-  "शुक्रबार",
-  "शनिबार",
-] as const;
-
-export interface NepaliDateInfo {
-  year: number;
-  month: number; // 1-12
-  day: number;
-  monthName: string;
-}
 
 function asValidDate(date: Date): Date {
   if (!(date instanceof Date) || Number.isNaN(date.getTime())) {
@@ -81,35 +44,6 @@ export function formatDateInput(date: Date): string {
 }
 
 /**
- * Converts a Gregorian date to Nepali date.
- * Returns the Nepali date equivalent.
- */
-export function gregorianToNepali(gregorianDate: Date): NepaliDateInfo {
-  const bs = new NepaliDate(asValidDate(gregorianDate)).getBS();
-
-  return {
-    year: bs.year,
-    month: bs.month + 1,
-    day: bs.date,
-    monthName: NEPALI_MONTHS[bs.month] ?? "",
-  };
-}
-
-/**
- * Formats a Nepali date into a display string like "२९ मंसिर २०८३"
- */
-export function formatNepaliDate(date: Date): string {
-  return new NepaliDate(asValidDate(date)).format("D MMMM YYYY", "np");
-}
-
-/**
- * Formats a Nepali weekday name like "बिहिबार"
- */
-export function formatNepaliWeekday(date: Date): string {
-  return new NepaliDate(asValidDate(date)).format("ddd", "np");
-}
-
-/**
  * Formats English date like "December 14, 2026"
  */
 export function formatEnglishDate(date: Date): string {
@@ -123,24 +57,21 @@ export function formatEnglishDate(date: Date): string {
 }
 
 /**
- * Gets both English and Nepali date strings for a given date
+ * Gets formatted English date strings for a given date.
  */
 export function getDateStrings(date: Date = new Date()) {
   return {
     english: formatEnglishDate(date),
-    nepali: formatNepaliDate(date),
   };
 }
 
 export interface RateDateLabels {
   adDateLabel: string;
   adWeekday: string;
-  bsDateLabel: string;
-  bsWeekday: string;
 }
 
 /**
- * Builds all AD/BS display labels for a rate date.
+ * Builds AD display labels for a rate date.
  * Accepts either a Date or a `YYYY-MM-DD` input value.
  */
 export function getRateDateLabels(
@@ -153,7 +84,5 @@ export function getRateDateLabels(
   return {
     adDateLabel: formatEnglishDate(date),
     adWeekday: date.toLocaleDateString("en-US", { weekday: "long" }),
-    bsDateLabel: formatNepaliDate(date),
-    bsWeekday: `(${formatNepaliWeekday(date)})`,
   };
 }

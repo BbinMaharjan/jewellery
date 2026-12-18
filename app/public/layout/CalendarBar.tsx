@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Skeleton } from "antd";
-import { getDateStrings, NEPALI_WEEKDAYS } from "../../../utils/nepali-date";
+import { formatEnglishDate } from "../../../utils/date";
 import { useLandingData } from "../landing-data";
 
 function DateSkeleton({ width }: { width: number }) {
@@ -61,22 +61,17 @@ export function CalendarBar() {
   // Cache Components. The current date is read after mount in the effect.
   const [today, setToday] = useState<{
     english: string;
-    nepali: string;
     englishWeekday: string;
-    nepaliWeekday: string;
   } | null>(null);
 
   useEffect(() => {
     const update = () => {
       const now = new Date();
-      const dateStrings = getDateStrings(now);
       setToday({
-        english: dateStrings.english,
-        nepali: dateStrings.nepali,
+        english: formatEnglishDate(now),
         englishWeekday: now.toLocaleDateString("en-US", {
           weekday: "long",
         }),
-        nepaliWeekday: NEPALI_WEEKDAYS[now.getDay()],
       });
     };
 
@@ -88,15 +83,11 @@ export function CalendarBar() {
   const stripOuterParens = (value: string) =>
     value.trim().replace(/^\((.*)\)$/, "$1").trim();
 
-  // Prefer the dates attached to the latest published rate; fall back to the
+  // Prefer the date attached to the latest published rate; fall back to the
   // browser's current date while the API data is loading or unavailable.
   const english = splitDateAndDay(
     rate.adDateLabel || today?.english || "",
     stripOuterParens(rate.adWeekday) || today?.englishWeekday || "",
-  );
-  const nepali = splitDateAndDay(
-    rate.bsDateLabel || today?.nepali || "",
-    stripOuterParens(rate.bsWeekday) || today?.nepaliWeekday || "",
   );
 
   return (
@@ -111,64 +102,29 @@ export function CalendarBar() {
           <div className="flex-1 max-w-[140px] h-[1px] bg-gradient-to-r from-transparent via-[#D99B26] to-[#D99B26]" />
 
           {/* Unified Pill Container */}
-          <div className="flex items-center justify-between bg-[#F6E6CE] border border-[#E5CFA8] rounded-full px-10 py-3.5 shadow-sm min-w-[660px]">
-            {/* Left Side: English Date */}
-            <div className="flex items-center gap-4 pr-8">
-              <CalendarGridIcon className="w-7 h-7 shrink-0" />
-              <div className="text-center">
-                {isRateLoading ? (
-                  <DateSkeleton width={150} />
-                ) : (
-                  <>
-                    <p
-                      className="text-lg font-bold text-[#4A0E0E] leading-snug"
-                      style={{
-                        fontFamily: "'Playfair Display', Georgia, serif",
-                      }}
-                    >
-                      {english.date}
-                    </p>
-                    <p
-                      className="text-xs font-medium text-[#4A0E0E]/80"
-                      style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                    >
-                      ({english.day})
-                    </p>
-                  </>
-                )}
-              </div>
-            </div>
-
-            {/* Center Vertical Divider */}
-            <div className="w-[1px] h-10 bg-[#8C6D46]/40 shrink-0" />
-
-            {/* Right Side: Nepali Bikram Sambat Date */}
-            <div className="flex items-center gap-4 pl-8">
-              <CalendarGridIcon className="w-7 h-7 shrink-0" />
-              <div className="text-center">
-                {isRateLoading ? (
-                  <DateSkeleton width={170} />
-                ) : (
-                  <>
-                    <p
-                      className="text-lg font-bold text-[#4A0E0E] leading-snug"
-                      style={{
-                        fontFamily: "'Noto Sans Devanagari', sans-serif",
-                      }}
-                    >
-                      {nepali.date}
-                    </p>
-                    <p
-                      className="text-xs font-medium text-[#4A0E0E]/80"
-                      style={{
-                        fontFamily: "'Noto Sans Devanagari', sans-serif",
-                      }}
-                    >
-                      ({nepali.day})
-                    </p>
-                  </>
-                )}
-              </div>
+          <div className="flex items-center justify-center gap-4 bg-[#F6E6CE] border border-[#E5CFA8] rounded-full px-10 py-3.5 shadow-sm min-w-[340px]">
+            <CalendarGridIcon className="w-7 h-7 shrink-0" />
+            <div className="text-center">
+              {isRateLoading ? (
+                <DateSkeleton width={150} />
+              ) : (
+                <>
+                  <p
+                    className="text-lg font-bold text-[#4A0E0E] leading-snug"
+                    style={{
+                      fontFamily: "'Playfair Display', Georgia, serif",
+                    }}
+                  >
+                    {english.date}
+                  </p>
+                  <p
+                    className="text-xs font-medium text-[#4A0E0E]/80"
+                    style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+                  >
+                    ({english.day})
+                  </p>
+                </>
+              )}
             </div>
           </div>
 
@@ -176,9 +132,8 @@ export function CalendarBar() {
           <div className="flex-1 max-w-[140px] h-[1px] bg-gradient-to-l from-transparent via-[#D99B26] to-[#D99B26]" />
         </div>
 
-        {/* MOBILE VIEW: Two Stacked Separate Pills with Diamond Divider */}
-        <div className="flex md:hidden flex-col items-center gap-2.5">
-          {/* Top Pill: English Date */}
+        {/* MOBILE VIEW: Single Pill */}
+        <div className="flex md:hidden">
           <div className="w-full flex items-center justify-center gap-3.5 bg-[#F6E6CE] border border-[#E5CFA8] rounded-full px-6 py-2.5 shadow-sm">
             <CalendarGridIcon className="w-6 h-6 shrink-0" />
             <div className="text-center">
@@ -197,38 +152,6 @@ export function CalendarBar() {
                     style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                   >
                     ({english.day})
-                  </p>
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* Gold Line with Center Diamond Dot */}
-          <div className="w-full flex items-center justify-center gap-2 px-4">
-            <div className="flex-1 h-[1px] bg-gradient-to-r from-transparent to-[#D99B26]/70" />
-            <span className="w-1.5 h-1.5 rotate-45 bg-[#D99B26]" />
-            <div className="flex-1 h-[1px] bg-gradient-to-l from-transparent to-[#D99B26]/70" />
-          </div>
-
-          {/* Bottom Pill: Nepali Date */}
-          <div className="w-full flex items-center justify-center gap-3.5 bg-[#F6E6CE] border border-[#E5CFA8] rounded-full px-6 py-2.5 shadow-sm">
-            <CalendarGridIcon className="w-6 h-6 shrink-0" />
-            <div className="text-center">
-              {isRateLoading ? (
-                <DateSkeleton width={160} />
-              ) : (
-                <>
-                  <p
-                    className="text-base font-bold text-[#4A0E0E] leading-tight"
-                    style={{ fontFamily: "'Noto Sans Devanagari', sans-serif" }}
-                  >
-                    {nepali.date}
-                  </p>
-                  <p
-                    className="text-[11px] font-medium text-[#4A0E0E]/80"
-                    style={{ fontFamily: "'Noto Sans Devanagari', sans-serif" }}
-                  >
-                    ({nepali.day})
                   </p>
                 </>
               )}

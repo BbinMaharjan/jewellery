@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button, Skeleton, Tooltip, message } from "antd";
 import {
-  CalendarDays,
   Clock,
   Coins,
   ExternalLink,
@@ -15,7 +14,7 @@ import {
   Search,
   Sparkles,
 } from "lucide-react";
-import { getDateStrings } from "@/utils/nepali-date";
+import { getDateStrings } from "@/utils/date";
 
 interface RateEntry {
   _id?: string;
@@ -23,8 +22,6 @@ interface RateEntry {
   rateKey: string | Date;
   adDateLabel: string;
   adWeekday: string;
-  bsDateLabel: string;
-  bsWeekday: string;
   gold24K_perTola: number;
   silver_perTola: number;
   status: "published" | "draft";
@@ -151,18 +148,16 @@ export default function DashboardPage() {
       const matchesStatus =
         statusFilter === "all" || rate.status === statusFilter;
       const matchesSearch =
-        !q ||
-        rate.adDateLabel.toLowerCase().includes(q) ||
-        rate.bsDateLabel.toLowerCase().includes(q);
+        !q || rate.adDateLabel.toLowerCase().includes(q);
       return matchesStatus && matchesSearch;
     });
   }, [rates, searchQuery, statusFilter]);
 
-  const { english, nepali } = todayStrings;
+  const { english } = todayStrings;
 
   const activeGoldTola = latestPublishedRate?.gold24K_perTola ?? 196200;
   const activeSilverTola = latestPublishedRate?.silver_perTola ?? 2150;
-  const activeBsDate = latestPublishedRate?.bsDateLabel ?? nepali;
+  const activeAdDate = latestPublishedRate?.adDateLabel ?? english;
 
   return (
     <div className="min-h-screen bg-[#FAF6EE] text-[#2B1412]">
@@ -185,11 +180,6 @@ export default function DashboardPage() {
                 <span className="inline-flex items-center gap-1.5">
                   <Clock className="h-4 w-4 text-[#F2C96B]" />
                   {english}
-                </span>
-                <span className="hidden text-[#F2C96B]/50 sm:inline">•</span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CalendarDays className="h-4 w-4 text-[#F2C96B]" />
-                  {nepali}
                 </span>
               </div>
             </div>
@@ -247,7 +237,7 @@ export default function DashboardPage() {
               {formatNrs(activeGoldTola)}
             </p>
             <div className="mt-4 flex items-center justify-between border-t border-amber-100 pt-3 text-xs text-stone-500">
-              <span>Active: {activeBsDate}</span>
+              <span>Active: {activeAdDate}</span>
               <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 {latestPublishedRate ? "Live" : "Fallback"}
@@ -275,7 +265,7 @@ export default function DashboardPage() {
               {formatNrs(activeSilverTola)}
             </p>
             <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-stone-500">
-              <span>Active: {activeBsDate}</span>
+              <span>Active: {activeAdDate}</span>
               <span className="inline-flex items-center gap-1 font-medium text-emerald-700">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 {latestPublishedRate ? "Live" : "Fallback"}
@@ -369,7 +359,7 @@ export default function DashboardPage() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search AD or BS date..."
+                  placeholder="Search AD date..."
                   className="w-52 rounded-xl border border-stone-200 bg-[#FAF8F4] py-2 pl-9 pr-3 text-sm text-stone-800 placeholder:text-stone-400 focus:border-[#C9932C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C9932C]/20"
                 />
               </div>
@@ -414,7 +404,7 @@ export default function DashboardPage() {
               <table className="min-w-full divide-y divide-[#EFE7D6] text-sm">
                 <thead>
                   <tr className="bg-[#FBF8F1] text-left text-xs font-semibold uppercase tracking-wider text-stone-500">
-                    <th className="px-6 py-3.5">Date (AD / BS)</th>
+                    <th className="px-6 py-3.5">Date (AD)</th>
                     <th className="px-4 py-3.5 text-right">Gold / Tola</th>
                     <th className="px-4 py-3.5 text-right">Silver / Tola</th>
                     <th className="px-4 py-3.5 text-center">Status</th>
@@ -436,9 +426,6 @@ export default function DashboardPage() {
                         <td className="px-6 py-4">
                           <p className="font-semibold text-[#3A0A08]">
                             {rate.adDateLabel}
-                          </p>
-                          <p className="text-xs text-stone-500">
-                            {rate.bsDateLabel}
                           </p>
                         </td>
                         <td className="px-4 py-4 text-right font-semibold tabular-nums text-[#8A611C]">

@@ -72,8 +72,6 @@ export async function POST(request: Request) {
       rateKey,
       adDateLabel,
       adWeekday,
-      bsDateLabel,
-      bsWeekday,
       gold24K_perTola,
       silver_perTola,
       status,
@@ -85,8 +83,6 @@ export async function POST(request: Request) {
       !rateKey ||
       !adDateLabel ||
       !adWeekday ||
-      !bsDateLabel ||
-      !bsWeekday ||
       gold24K_perTola === undefined ||
       silver_perTola === undefined
     ) {
@@ -134,8 +130,6 @@ export async function POST(request: Request) {
       rateKey: normalizedDate,
       adDateLabel,
       adWeekday,
-      bsDateLabel,
-      bsWeekday,
       gold24K_perTola: parsedGoldTola,
       silver_perTola: parsedSilverTola,
       status: status === "published" ? "published" : "draft",

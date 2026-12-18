@@ -29,8 +29,6 @@ export async function PUT(request: Request, { params }: RouteParams) {
       rateKey,
       adDateLabel,
       adWeekday,
-      bsDateLabel,
-      bsWeekday,
       gold24K_perTola,
       silver_perTola,
       status,
@@ -41,8 +39,6 @@ export async function PUT(request: Request, { params }: RouteParams) {
       !rateKey ||
       !adDateLabel ||
       !adWeekday ||
-      !bsDateLabel ||
-      !bsWeekday ||
       gold24K_perTola === undefined ||
       silver_perTola === undefined
     ) {
@@ -97,8 +93,6 @@ export async function PUT(request: Request, { params }: RouteParams) {
         rateKey: normalizedDate,
         adDateLabel,
         adWeekday,
-        bsDateLabel,
-        bsWeekday,
         gold24K_perTola: parsedGoldTola,
         silver_perTola: parsedSilverTola,
         status: status === "published" ? "published" : "draft",

@@ -14,8 +14,6 @@ export interface TodayRate {
   silver_perTola: number;
   adDateLabel: string;
   adWeekday: string;
-  bsDateLabel: string;
-  bsWeekday: string;
   rateKey?: string;
   status?: string;
 }
@@ -34,8 +32,6 @@ export const DEFAULT_TODAY_RATE: TodayRate = {
   silver_perTola: 2150,
   adDateLabel: "",
   adWeekday: "",
-  bsDateLabel: "",
-  bsWeekday: "",
 };
 
 export const DEFAULT_SHOP_SETTINGS: ShopSettingsData = {
@@ -111,8 +107,6 @@ export function LandingDataProvider({ children }: { children: ReactNode }) {
           ),
           adDateLabel: asNonEmptyString(data.adDateLabel, ""),
           adWeekday: asNonEmptyString(data.adWeekday, ""),
-          bsDateLabel: asNonEmptyString(data.bsDateLabel, ""),
-          bsWeekday: asNonEmptyString(data.bsWeekday, ""),
           rateKey:
             typeof data.rateKey === "string" ? data.rateKey : undefined,
           status: typeof data.status === "string" ? data.status : undefined,

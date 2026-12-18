@@ -17,10 +17,7 @@ import {
   message,
 } from "antd";
 import type { ColumnsType } from "antd/es/table";
-import {
-  formatDateInput,
-  getRateDateLabels,
-} from "@/utils/nepali-date";
+import { formatDateInput, getRateDateLabels } from "@/utils/date";
 import {
   CalendarDays,
   CheckCircle2,
@@ -39,8 +36,6 @@ interface RateEntry {
   rateKey: string | Date;
   adDateLabel: string;
   adWeekday: string;
-  bsDateLabel: string;
-  bsWeekday: string;
   gold24K_perTola: number;
   silver_perTola: number;
   status: "published" | "draft";
@@ -53,8 +48,6 @@ const rateFormSchema = z.object({
   rateKey: z.string().min(1, "Date is required"),
   adDateLabel: z.string().min(1, "AD date label is required"),
   adWeekday: z.string().min(1, "Weekday is required"),
-  bsDateLabel: z.string().min(1, "BS date label is required"),
-  bsWeekday: z.string().min(1, "BS weekday is required"),
   gold24K_perTola: z.string().regex(/^\d+$/, "Must be a positive whole number"),
   silver_perTola: z.string().regex(/^\d+$/, "Must be a positive whole number"),
   status: z.enum(["published", "draft"]),
@@ -79,8 +72,6 @@ function buildDefaultFormValues(): RateFormValues {
     rateKey: formatDateInput(today),
     adDateLabel: labels?.adDateLabel ?? "",
     adWeekday: labels?.adWeekday ?? "",
-    bsDateLabel: labels?.bsDateLabel ?? "",
-    bsWeekday: labels?.bsWeekday ?? "",
     gold24K_perTola: "196200",
     silver_perTola: "2150",
     status: "published",
@@ -163,8 +154,6 @@ export default function RatesClient() {
         rateKey: normalizedDate,
         adDateLabel: labels?.adDateLabel || editingRate.adDateLabel,
         adWeekday: labels?.adWeekday || editingRate.adWeekday,
-        bsDateLabel: labels?.bsDateLabel || editingRate.bsDateLabel,
-        bsWeekday: labels?.bsWeekday || editingRate.bsWeekday,
         gold24K_perTola: String(editingRate.gold24K_perTola),
         silver_perTola: String(editingRate.silver_perTola),
         status: editingRate.status,
@@ -181,8 +170,6 @@ export default function RatesClient() {
 
     setValue("adDateLabel", labels.adDateLabel, { shouldValidate: true });
     setValue("adWeekday", labels.adWeekday, { shouldValidate: true });
-    setValue("bsDateLabel", labels.bsDateLabel, { shouldValidate: true });
-    setValue("bsWeekday", labels.bsWeekday, { shouldValidate: true });
   };
 
   const saveMutation = useMutation({
@@ -298,10 +285,7 @@ export default function RatesClient() {
   const filteredRates = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return rates.filter((rate) => {
-      const matchesSearch =
-        q === "" ||
-        rate.adDateLabel.toLowerCase().includes(q) ||
-        rate.bsDateLabel.toLowerCase().includes(q);
+      const matchesSearch = q === "" || rate.adDateLabel.toLowerCase().includes(q);
 
       const matchesFilter =
         selectedFilter === "All" ||
@@ -314,15 +298,10 @@ export default function RatesClient() {
 
   const columns: ColumnsType<RateEntry> = [
     {
-      title: "Date (AD / BS)",
+      title: "Date (AD)",
       key: "date",
       render: (_, record) => (
-        <div>
-          <p className="font-semibold text-[#3A0A08]">{record.adDateLabel}</p>
-          <p className="text-xs text-stone-500">
-            {record.bsDateLabel} {record.bsWeekday}
-          </p>
-        </div>
+        <p className="font-semibold text-[#3A0A08]">{record.adDateLabel}</p>
       ),
     },
     {
@@ -534,7 +513,7 @@ export default function RatesClient() {
               <AntdInput
                 size="large"
                 prefix={<Search className="mr-1 h-4 w-4 text-stone-400" />}
-                placeholder="Search by AD or BS date..."
+                placeholder="Search by AD date..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 allowClear
@@ -718,52 +697,6 @@ export default function RatesClient() {
                 )}
               </div>
 
-              <div>
-                <label className="mb-1 block text-xs font-medium text-[#4A0E0E]">
-                  BS Date Label
-                </label>
-                <Controller
-                  name="bsDateLabel"
-                  control={control}
-                  render={({ field }) => (
-                    <AntdInput
-                      {...field}
-                      disabled
-                      placeholder="Auto-converted from rate date"
-                    />
-                  )}
-                />
-                <p className="mt-1 text-[11px] text-stone-500">
-                  Auto-converted from the English rate date.
-                </p>
-                {errors.bsDateLabel && (
-                  <p className="mt-1 text-xs text-red-600">
-                    {errors.bsDateLabel.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label className="mb-1 block text-xs font-medium text-[#4A0E0E]">
-                  BS Weekday
-                </label>
-                <Controller
-                  name="bsWeekday"
-                  control={control}
-                  render={({ field }) => (
-                    <AntdInput
-                      {...field}
-                      disabled
-                      placeholder="(बिहिबार)"
-                    />
-                  )}
-                />
-                {errors.bsWeekday && (
-                  <p className="mt-1 text-xs text-red-600">
-                    {errors.bsWeekday.message}
-                  </p>
-                )}
-              </div>
             </div>
           </div>
 
