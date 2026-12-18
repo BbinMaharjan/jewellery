@@ -1,12 +1,12 @@
 export const metadata = {
-  title: "D Square Jewellers | Gold, Silver & Diamonds",
+  title: "D Square Jewellers",
   description: "Daily Gold 24K and Silver market rates in Kirtipur, Kathmandu.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
-      { url: "/logo.png", type: "image/png" },
+      { url: "/images/logo.png", type: "image/png" },
     ],
-    apple: "/logo.png",
+    apple: "/images/logo.png",
   },
 };
 

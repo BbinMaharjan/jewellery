@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Alert, Button, Form, Input } from "antd";
-import { Lock, Mail, ShieldCheck, Sparkles } from "lucide-react";
+import { Lock, Mail, Sparkles } from "lucide-react";
 
 const loginSchema = z.object({
   email: z
@@ -79,9 +80,14 @@ export default function AdminLoginForm() {
           <div className="px-6 py-8 sm:px-8 sm:py-10">
             {/* Brand Header */}
             <div className="mb-8 text-center">
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#4A0E0E] to-[#631410] text-[#F2C96B] shadow-md">
-                <ShieldCheck className="h-6 w-6" />
-              </div>
+              <Image
+                src="/images/logo.png"
+                alt="D Square Jewellers logo"
+                width={240}
+                height={160}
+                priority
+                className="mx-auto mb-4 h-20 w-auto object-contain"
+              />
               <div className="inline-flex items-center gap-1.5 rounded-full bg-[#F6E6CE] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#8A611C]">
                 <Sparkles className="h-3 w-3" />
                 Admin Portal

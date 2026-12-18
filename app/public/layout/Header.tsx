@@ -1,71 +1,9 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { Skeleton } from "antd";
 import { useLandingData } from "../landing-data";
-
-function DiamondRingLogo({ className = "w-14 h-14" }: { className?: string }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 100 105"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
-      {/* Faceted Diamond Crown */}
-      <polygon
-        points="37,8 63,8 73,21 50,45 27,21"
-        stroke="#D99B26"
-        strokeWidth="3.2"
-        strokeLinejoin="round"
-        fill="none"
-      />
-      {/* Diamond Horizontal Girdle */}
-      <line
-        x1="27"
-        y1="21"
-        x2="73"
-        y2="21"
-        stroke="#D99B26"
-        strokeWidth="2.8"
-      />
-      {/* Diamond Internal Facets */}
-      <polyline
-        points="37,8 42,21 50,45 58,21 63,8"
-        stroke="#D99B26"
-        strokeWidth="2.4"
-        strokeLinejoin="round"
-        fill="none"
-      />
-      <polyline
-        points="42,21 50,8 58,21"
-        stroke="#D99B26"
-        strokeWidth="2.2"
-        strokeLinejoin="round"
-        fill="none"
-      />
-
-      {/* Outer Ring Band */}
-      <path
-        d="M 29 36 A 33 33 0 1 0 71 36"
-        stroke="#D99B26"
-        strokeWidth="4.5"
-        strokeLinecap="round"
-        fill="none"
-      />
-
-      {/* Inner Ring Band */}
-      <path
-        d="M 33 42 A 25 25 0 1 0 67 42"
-        stroke="#D99B26"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        fill="none"
-      />
-    </svg>
-  );
-}
 
 export function Header() {
   const { settings, isSettingsLoading } = useLandingData();
@@ -83,7 +21,14 @@ export function Header() {
 
           {/* Brand Lockup */}
           <div className="flex items-center gap-3 sm:gap-4 group focus:outline-none shrink-0">
-            <DiamondRingLogo className="w-11 h-11 sm:w-14 sm:h-14 md:w-16 md:h-16 shrink-0 transition-transform duration-300 group-hover:scale-105" />
+            <Image
+              src="/images/logo.png"
+              alt="D Square Jewellers logo"
+              width={240}
+              height={160}
+              priority
+              className="h-14 w-auto sm:h-16 md:h-20 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
+            />
 
             <div className="text-left sm:text-center">
               {isSettingsLoading ? (

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
@@ -9,7 +10,6 @@ import {
   House,
   LogOut,
   Settings,
-  Sparkles,
   UserRound,
 } from "lucide-react";
 
@@ -54,9 +54,14 @@ export default function AdminHeader({ user }: AdminHeaderProps) {
           href="/admin/dashboard"
           className="inline-flex items-center gap-2.5 rounded-xl px-1 py-0.5 transition hover:opacity-90"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#C9932C] to-[#F0C860] text-[#2B1412] shadow-sm">
-            <Sparkles className="h-4 w-4" />
-          </span>
+          <Image
+            src="/images/logo.png"
+            alt="D Square Jewellers logo"
+            width={240}
+            height={160}
+            priority
+            className="h-11 w-auto shrink-0 object-contain"
+          />
           <span className="leading-tight">
             <span className="block font-serif text-sm font-bold tracking-tight text-[#F6DF9F] sm:text-base">
               D Square Jewellers

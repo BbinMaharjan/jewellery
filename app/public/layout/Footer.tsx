@@ -1,66 +1,9 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { Skeleton } from "antd";
 import { useLandingData } from "../landing-data";
-
-function FooterDiamondLogo({
-  className = "w-14 h-14",
-}: {
-  className?: string;
-}) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 100 105"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-    >
-      {/* Faceted Diamond Crown */}
-      <polygon
-        points="37,8 63,8 73,21 50,45 27,21"
-        stroke="#E5A93B"
-        strokeWidth="3.2"
-        strokeLinejoin="round"
-      />
-      <line
-        x1="27"
-        y1="21"
-        x2="73"
-        y2="21"
-        stroke="#E5A93B"
-        strokeWidth="2.8"
-      />
-      <polyline
-        points="37,8 42,21 50,45 58,21 63,8"
-        stroke="#E5A93B"
-        strokeWidth="2.4"
-        strokeLinejoin="round"
-      />
-      <polyline
-        points="42,21 50,8 58,21"
-        stroke="#E5A93B"
-        strokeWidth="2.2"
-        strokeLinejoin="round"
-      />
-
-      {/* Outer & Inner Ring Bands */}
-      <path
-        d="M 29 36 A 33 33 0 1 0 71 36"
-        stroke="#E5A93B"
-        strokeWidth="4.5"
-        strokeLinecap="round"
-      />
-      <path
-        d="M 33 42 A 25 25 0 1 0 67 42"
-        stroke="#E5A93B"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
 
 function ScenicSkylineDivider() {
   return (
@@ -154,7 +97,13 @@ export function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-0 items-center">
             {/* Column 1: Brand Lockup */}
             <div className="flex items-center justify-center md:justify-end md:pr-10 gap-3.5">
-              <FooterDiamondLogo className="w-14 h-14 sm:w-16 sm:h-16 shrink-0" />
+              <Image
+                src="/images/logo.png"
+                alt="D Square Jewellers logo"
+                width={240}
+                height={160}
+                className="h-16 w-auto sm:h-20 shrink-0 object-contain"
+              />
               <div>
                 {isSettingsLoading ? (
                   <div className="flex flex-col gap-2">
