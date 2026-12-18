@@ -3,9 +3,7 @@ import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import { connectDB } from "../lib/mongoose";
 import { Admin } from "../models/Admin";
-import { DailyRate } from "../models/DailyRate";
 import { ShopSettings } from "../models/ShopSettings";
-import { getRateDateLabels } from "../utils/date";
 
 // .env.local wins over a shell MONGODB_URI (for example localhost).
 // .env only fills keys that are still missing.
@@ -60,30 +58,6 @@ async function seed() {
     });
     await defaultSettings.save();
     console.log("Default shop settings created.");
-  }
-
-  // 3. Seed sample DailyRate if not already present
-  const existingRate = await DailyRate.findOne();
-  if (!existingRate) {
-    const today = new Date();
-    const labels = getRateDateLabels(today);
-
-    const sampleRate = new DailyRate({
-      rateKey: today,
-      adDateLabel: labels?.adDateLabel ?? "",
-      adWeekday:
-        labels?.adWeekday ??
-        today.toLocaleDateString("en-US", {
-          weekday: "long",
-          timeZone: "Asia/Kathmandu",
-        }),
-      gold24K_perTola: 196200,
-      silver_perTola: 2150,
-      status: "published",
-      remarks: "Initial sample rate",
-    });
-    await sampleRate.save();
-    console.log("Sample daily rate created.");
   }
 }
 

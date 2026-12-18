@@ -88,7 +88,7 @@ All `/admin/*` routes (except `/admin/login`) and `/api/admin/*` routes must be 
     - Recent 7–10 rate entries table with quick Edit / Publish / Unpublish actions.
   - **Component Behavior:**
     - Cards dynamically update when a new rate is published.
-    - Fallback to default values (`196200`, `168500`, `2150`, `1842`) when no published rate is found in the database.
+    - Fallback displays `NRs. XXXXXX` for Gold and `NRs. XXXX` for Silver when no published rate is found in the database.
     - Rate values are formatted in Nepalese format `NRs. XX,XXX` using `en-NP` locale.
     - Ant Design (antd v6.7.3) components used for: Card (rate summary cards), Button (action buttons), Form, Input, Select, and Table components for consistent UI design across all admin pages.
 

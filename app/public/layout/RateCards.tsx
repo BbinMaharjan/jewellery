@@ -9,6 +9,10 @@ function formatNrs(value: number): string {
   return `NRs. ${value.toLocaleString("en-US")}`;
 }
 
+function formatRateOrPlaceholder(value: number, placeholder: string): string {
+  return value > 0 ? formatNrs(value) : `NRs. ${placeholder}`;
+}
+
 function BullionBarsIllustration({ variant }: { variant: "gold" | "silver" }) {
   const isGold = variant === "gold";
 
@@ -162,14 +166,17 @@ export function RateCards() {
             title="Gold 24K"
             variant="gold"
             loading={isRateLoading}
-            tolaRate={formatNrs(rate.gold24K_perTola)}
+            tolaRate={formatRateOrPlaceholder(
+              rate.gold24K_perTola,
+              "XXXXXX",
+            )}
           />
 
           <BullionCard
             title="Silver"
             variant="silver"
             loading={isRateLoading}
-            tolaRate={formatNrs(rate.silver_perTola)}
+            tolaRate={formatRateOrPlaceholder(rate.silver_perTola, "XXXX")}
           />
         </div>
       </div>

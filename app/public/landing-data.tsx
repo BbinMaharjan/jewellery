@@ -28,8 +28,8 @@ export interface ShopSettingsData {
 }
 
 export const DEFAULT_TODAY_RATE: TodayRate = {
-  gold24K_perTola: 196200,
-  silver_perTola: 2150,
+  gold24K_perTola: 0,
+  silver_perTola: 0,
   adDateLabel: "",
   adWeekday: "",
 };

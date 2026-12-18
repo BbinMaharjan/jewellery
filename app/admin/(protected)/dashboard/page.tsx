@@ -37,6 +37,10 @@ function formatNrs(value: number): string {
   return `NRs. ${value.toLocaleString("en-NP")}`;
 }
 
+function formatRateOrPlaceholder(value: number, placeholder: string): string {
+  return value > 0 ? formatNrs(value) : `NRs. ${placeholder}`;
+}
+
 function KpiCardSkeleton() {
   return (
     <div className="relative overflow-hidden rounded-2xl border border-[#E8DEC8] bg-white p-6 shadow-sm">
@@ -397,8 +401,8 @@ export default function DashboardPage() {
 
   const { english } = todayStrings;
 
-  const activeGoldTola = latestPublishedRate?.gold24K_perTola ?? 196200;
-  const activeSilverTola = latestPublishedRate?.silver_perTola ?? 2150;
+  const activeGoldTola = latestPublishedRate?.gold24K_perTola ?? 0;
+  const activeSilverTola = latestPublishedRate?.silver_perTola ?? 0;
   const activeAdDate = latestPublishedRate?.adDateLabel ?? english;
 
   return (
@@ -479,7 +483,7 @@ export default function DashboardPage() {
               />
             </div>
             <p className="mt-5 font-serif text-2xl font-bold tabular-nums text-[#3A0A08] sm:text-3xl">
-              {formatNrs(activeGoldTola)}
+              {formatRateOrPlaceholder(activeGoldTola, "XXXXXX")}
             </p>
             <div className="mt-4 flex items-center justify-between border-t border-amber-100 pt-3 text-xs text-stone-500">
               <span>Active: {activeAdDate}</span>
@@ -511,7 +515,7 @@ export default function DashboardPage() {
               />
             </div>
             <p className="mt-5 font-serif text-2xl font-bold tabular-nums text-[#2B1412] sm:text-3xl">
-              {formatNrs(activeSilverTola)}
+              {formatRateOrPlaceholder(activeSilverTola, "XXXX")}
             </p>
             <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-stone-500">
               <span>Active: {activeAdDate}</span>

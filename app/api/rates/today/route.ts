@@ -4,8 +4,8 @@ import { DailyRate } from "@/models/DailyRate";
 import { formatEnglishDate, getRateDateLabels } from "@/utils/date";
 
 const DEFAULT_RATES = {
-  gold24K_perTola: 196200,
-  silver_perTola: 2150,
+  gold24K_perTola: 0,
+  silver_perTola: 0,
 };
 
 function buildFallbackRate(date: Date, status: string) {
