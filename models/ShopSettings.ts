@@ -25,7 +25,7 @@ const ShopSettingsSchema = new Schema<IShopSettings, ShopSettingsModel>(
         "Rates update once every morning based on daily market openings.",
     },
     address: { type: String, trim: true, default: "Kirtipur, Kathmandu" },
-    phones: { type: String, trim: true, default: "9851132038 | 9869222022" },
+    phones: { type: String, trim: true, default: "9851132038 | 9851044342" },
     email: {
       type: String,
       trim: true,

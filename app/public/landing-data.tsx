@@ -40,7 +40,7 @@ export const DEFAULT_SHOP_SETTINGS: ShopSettingsData = {
   updateNotice:
     "Rates update once every morning based on daily market openings.",
   address: "Kirtipur, Kathmandu",
-  phones: "9851132038 | 9869222022",
+  phones: "9851132038 | 9851044342",
   email: "dsquarejewellers2075@gmail.com",
 };
 
@@ -77,8 +77,9 @@ function asNonEmptyString(value: unknown, fallback: string): string {
  */
 export function LandingDataProvider({ children }: { children: ReactNode }) {
   const [rate, setRate] = useState<TodayRate>(DEFAULT_TODAY_RATE);
-  const [settings, setSettings] =
-    useState<ShopSettingsData>(DEFAULT_SHOP_SETTINGS);
+  const [settings, setSettings] = useState<ShopSettingsData>(
+    DEFAULT_SHOP_SETTINGS,
+  );
   // Start as false so the static prerendered HTML shows the default content.
   // Loading is switched on after mount while the first API request is in
   // flight, then switched off once it resolves (successfully or not).
@@ -107,8 +108,7 @@ export function LandingDataProvider({ children }: { children: ReactNode }) {
           ),
           adDateLabel: asNonEmptyString(data.adDateLabel, ""),
           adWeekday: asNonEmptyString(data.adWeekday, ""),
-          rateKey:
-            typeof data.rateKey === "string" ? data.rateKey : undefined,
+          rateKey: typeof data.rateKey === "string" ? data.rateKey : undefined,
           status: typeof data.status === "string" ? data.status : undefined,
         });
       } catch {

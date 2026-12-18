@@ -20,9 +20,10 @@ export async function GET() {
         data: {
           shopName: "D Square Jewellers",
           tagline: "GOLD | SILVER | DIAMONDS",
-          updateNotice: "Rates update once every morning based on daily market openings.",
+          updateNotice:
+            "Rates update once every morning based on daily market openings.",
           address: "Kirtipur, Kathmandu",
-          phones: "9851132038 | 9869222022",
+          phones: "9851132038 | 9851044342",
           email: "dsquarejewellers2075@gmail.com",
         },
         fromDB: false,
@@ -44,7 +45,7 @@ export async function GET() {
     console.error("Error fetching settings:", error);
     return NextResponse.json(
       { error: "Internal server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }
@@ -60,14 +61,7 @@ export async function PUT(request: Request) {
     await connectToDatabase();
     const body = await request.json();
 
-    const {
-      shopName,
-      tagline,
-      updateNotice,
-      address,
-      phones,
-      email,
-    } = body;
+    const { shopName, tagline, updateNotice, address, phones, email } = body;
 
     // Find existing or create new
     const settings = await ShopSettings.findOne();
@@ -84,7 +78,7 @@ export async function PUT(request: Request) {
           phones,
           email,
           updatedAt: new Date(),
-        }
+        },
       );
 
       return NextResponse.json({
@@ -111,7 +105,7 @@ export async function PUT(request: Request) {
     console.error("Error updating settings:", error);
     return NextResponse.json(
       { error: "Internal server error" },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

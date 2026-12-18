@@ -8,7 +8,7 @@ const DEFAULT_SETTINGS = {
   updateNotice:
     "Rates update once every morning based on daily market openings.",
   address: "Kirtipur, Kathmandu",
-  phones: "9851132038 | 9869222022",
+  phones: "9851132038 | 9851044342",
   email: "dsquarejewellers2075@gmail.com",
 };
 
