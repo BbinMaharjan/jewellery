@@ -81,7 +81,10 @@ export function CalendarBar() {
   }, []);
 
   const stripOuterParens = (value: string) =>
-    value.trim().replace(/^\((.*)\)$/, "$1").trim();
+    value
+      .trim()
+      .replace(/^\((.*)\)$/, "$1")
+      .trim();
 
   // Prefer the date attached to the latest published rate; fall back to the
   // browser's current date while the API data is loading or unavailable.
@@ -117,12 +120,6 @@ export function CalendarBar() {
                   >
                     {english.date}
                   </p>
-                  <p
-                    className="text-xs font-medium text-[#4A0E0E]/80"
-                    style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                  >
-                    ({english.day})
-                  </p>
                 </>
               )}
             </div>
@@ -146,12 +143,6 @@ export function CalendarBar() {
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {english.date}
-                  </p>
-                  <p
-                    className="text-[11px] font-medium text-[#4A0E0E]/80"
-                    style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-                  >
-                    ({english.day})
                   </p>
                 </>
               )}
