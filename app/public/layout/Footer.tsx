@@ -16,15 +16,73 @@ function ScenicSkylineDivider() {
         preserveAspectRatio="none"
       >
         <defs>
+          <linearGradient id="mountainGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#E2B96C" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#C98A2E" stopOpacity="0.8" />
+          </linearGradient>
           <linearGradient id="templeGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#C98A2E" stopOpacity="0.78" />
             <stop offset="100%" stopColor="#9E6214" stopOpacity="0.95" />
           </linearGradient>
         </defs>
 
-        {/* Kathmandu / Pashupatinath Pagoda Temple Silhouettes (Right Side) */}
+        {/* Himalayan Mountain Range (Full Length) */}
+        <g fill="url(#mountainGrad)">
+          <path d="M 0 120 L 55 94 L 105 108 L 170 72 L 235 102 L 300 78 L 365 108 L 430 84 L 500 112 L 570 74 L 640 104 L 710 86 L 775 56 L 845 98 L 915 78 L 980 108 L 1050 70 L 1120 102 L 1190 62 L 1260 96 L 1330 78 L 1390 100 L 1440 86 L 1440 165 L 0 165 Z" />
+          {/* Snow Highlights */}
+          <path
+            d="M 170 72 L 188 88 L 174 86 L 162 90 Z"
+            fill="#F6E6C8"
+            opacity="0.6"
+          />
+          <path
+            d="M 775 56 L 796 76 L 780 73 L 766 78 Z"
+            fill="#F6E6C8"
+            opacity="0.6"
+          />
+          <path
+            d="M 1050 70 L 1070 88 L 1055 85 L 1042 89 Z"
+            fill="#F6E6C8"
+            opacity="0.6"
+          />
+          <path
+            d="M 1190 62 L 1210 81 L 1195 78 L 1182 82 Z"
+            fill="#F6E6C8"
+            opacity="0.6"
+          />
+        </g>
+
+        {/* Kathmandu Valley Temple & Stupa Silhouettes (Full Length) */}
         <g fill="url(#templeGrad)">
-          {/* Left Stupa / Shrine */}
+          {/* Far Left Small Shrine */}
+          <path d="M 20 120 L 55 94 L 90 120 Z" />
+          <rect x="52" y="87" width="6" height="10" />
+          <rect x="30" y="120" width="50" height="28" />
+
+          {/* Left Multi-Tiered Pagoda */}
+          <rect x="300" y="58" width="5" height="16" />
+          <polygon points="302.5,48 297,58 308,58" />
+          <path d="M 270 82 L 302.5 66 L 335 82 Z" />
+          <rect x="283" y="82" width="39" height="14" />
+          <path d="M 258 104 L 302.5 86 L 347 104 Z" />
+          <rect x="272" y="104" width="61" height="18" />
+          <path d="M 248 128 L 302.5 108 L 357 128 Z" />
+          <rect x="262" y="128" width="81" height="28" />
+
+          {/* Center-Left Stupa */}
+          <path d="M 520 124 L 560 94 L 600 124 Z" />
+          <rect x="556" y="82" width="8" height="14" />
+          <rect x="532" y="124" width="56" height="28" />
+
+          {/* Center Pagoda */}
+          <rect x="752" y="64" width="5" height="14" />
+          <polygon points="754.5,55 749,64 760,64" />
+          <path d="M 722 88 L 754.5 72 L 787 88 Z" />
+          <rect x="735" y="88" width="39" height="14" />
+          <path d="M 710 112 L 754.5 94 L 799 112 Z" />
+          <rect x="724" y="112" width="61" height="24" />
+
+          {/* Right Stupa / Shrine */}
           <path d="M 945 128 L 975 104 L 1005 128 Z" />
           <rect x="972" y="95" width="6" height="10" />
           <rect x="955" y="128" width="40" height="22" />
@@ -47,10 +105,6 @@ function ScenicSkylineDivider() {
           {/* Lower Roof Tier */}
           <path d="M 1098 108 L 1154.5 86 L 1211 108 Z" />
           <rect x="1116" y="108" width="77" height="35" />
-
-          {/* Far Right Shikhara Spire */}
-          <path d="M 1235 120 Q 1255 68 1265 46 Q 1275 68 1295 120 Z" />
-          <rect x="1240" y="120" width="50" height="28" />
         </g>
 
         {/* Gold Rim Curve */}
@@ -178,7 +232,9 @@ export function Footer() {
                       style={{ width: 240, maxWidth: "100%", height: 34 }}
                     />
                   ) : (
-                    <span className="leading-snug">{settings.updateNotice}</span>
+                    <span className="leading-snug">
+                      {settings.updateNotice}
+                    </span>
                   )}
                 </li>
 
