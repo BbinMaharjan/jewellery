@@ -417,22 +417,22 @@ export default function RatesClient() {
 
   return (
     <div className="min-h-screen bg-[#FAF6EE] text-[#2B1412]">
-      {/* Executive Header Banner */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-[#3A0A08] via-[#4A0E0E] to-[#631410] text-white shadow-lg">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#D99B26]/15 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#B87D14] via-[#F2C96B] to-[#B87D14]" />
+      {/* Compact Executive Header Banner */}
+      <div className="relative overflow-hidden border-b border-[#D99B26]/35 bg-gradient-to-r from-[#3A0A08] via-[#4A0E0E] to-[#5C1A12] text-white shadow-md">
+        <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[#D99B26]/15 blur-2xl" />
+        <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[#F2C96B] to-transparent" />
 
-        <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#F2C96B]/30 bg-white/10 px-3 py-1 text-xs font-medium tracking-wider text-[#F6DF9F] backdrop-blur-sm">
-                <Sparkles className="h-3.5 w-3.5" />
+        <div className="relative mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-[#F2C96B]/25 bg-white/8 px-2.5 py-0.5 text-[10px] font-medium tracking-[0.18em] text-[#F6DF9F] backdrop-blur-sm">
+                <Sparkles className="h-3 w-3" />
                 RATE LEDGER • D SQUARE JEWELLERS
               </div>
-              <h1 className="font-serif text-3xl font-bold tracking-tight text-white">
+              <h1 className="font-serif text-xl font-bold tracking-tight text-white sm:text-2xl">
                 Daily Rate Management
               </h1>
-              <p className="text-sm text-[#F5E6C8]/85">
+              <p className="text-xs text-[#F5E6C8]/80 sm:text-[13px]">
                 Add, edit, publish, or archive daily Gold 24K and Silver market
                 rates.
               </p>
@@ -440,10 +440,9 @@ export default function RatesClient() {
 
             <AntdButton
               type="primary"
-              size="large"
-              icon={<Plus className="h-4 w-4" />}
+              icon={<Plus className="h-3.5 w-3.5" />}
               onClick={openAddModal}
-              className="!h-11 !rounded-xl !border-none !bg-gradient-to-r !from-[#C9932C] !to-[#E5B84B] !px-5 !font-semibold !text-[#2B1412] !shadow-md transition hover:!from-[#D8A136] hover:!to-[#F0C860]"
+              className="!h-9 !rounded-lg !border-none !bg-gradient-to-r !from-[#C9932C] !to-[#E5B84B] !px-4 !text-xs !font-semibold !text-[#2B1412] !shadow-sm transition hover:!from-[#D8A136] hover:!to-[#F0C860]"
             >
               Add Daily Rate
             </AntdButton>
