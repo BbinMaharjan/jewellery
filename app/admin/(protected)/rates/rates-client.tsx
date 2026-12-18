@@ -77,8 +77,8 @@ function buildDefaultFormValues(): RateFormValues {
     rateKey: formatDateInput(today),
     adDateLabel: labels?.adDateLabel ?? "",
     adWeekday: labels?.adWeekday ?? "",
-    gold24K_perTola: "196200",
-    silver_perTola: "2150",
+    gold24K_perTola: "0",
+    silver_perTola: "0",
     status: "published",
     remarks: "",
   };
@@ -291,7 +291,8 @@ export default function RatesClient() {
   const filteredRates = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return rates.filter((rate) => {
-      const matchesSearch = q === "" || rate.adDateLabel.toLowerCase().includes(q);
+      const matchesSearch =
+        q === "" || rate.adDateLabel.toLowerCase().includes(q);
 
       const matchesFilter =
         selectedFilter === "All" ||
@@ -356,47 +357,47 @@ export default function RatesClient() {
             ))
           ) : (
             <>
-          <div className="flex items-center justify-between rounded-2xl border border-[#E8DEC8] bg-white px-5 py-4 shadow-xs">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-stone-500">
-                Total Entries
-              </p>
-              <p className="mt-1 text-2xl font-bold tabular-nums text-[#3A0A08]">
-                {total}
-              </p>
-            </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FAF6EE] text-[#4A0E0E]">
-              <CalendarDays className="h-5 w-5" />
-            </div>
-          </div>
+              <div className="flex items-center justify-between rounded-2xl border border-[#E8DEC8] bg-white px-5 py-4 shadow-xs">
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-wider text-stone-500">
+                    Total Entries
+                  </p>
+                  <p className="mt-1 text-2xl font-bold tabular-nums text-[#3A0A08]">
+                    {total}
+                  </p>
+                </div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FAF6EE] text-[#4A0E0E]">
+                  <CalendarDays className="h-5 w-5" />
+                </div>
+              </div>
 
-          <div className="flex items-center justify-between rounded-2xl border border-[#E8DEC8] bg-white px-5 py-4 shadow-xs">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-stone-500">
-                Published Rates
-              </p>
-              <p className="mt-1 text-2xl font-bold tabular-nums text-emerald-700">
-                {publishedCount}
-              </p>
-            </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-              <CheckCircle2 className="h-5 w-5" />
-            </div>
-          </div>
+              <div className="flex items-center justify-between rounded-2xl border border-[#E8DEC8] bg-white px-5 py-4 shadow-xs">
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-wider text-stone-500">
+                    Published Rates
+                  </p>
+                  <p className="mt-1 text-2xl font-bold tabular-nums text-emerald-700">
+                    {publishedCount}
+                  </p>
+                </div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                  <CheckCircle2 className="h-5 w-5" />
+                </div>
+              </div>
 
-          <div className="flex items-center justify-between rounded-2xl border border-[#E8DEC8] bg-white px-5 py-4 shadow-xs">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-stone-500">
-                Draft Entries
-              </p>
-              <p className="mt-1 text-2xl font-bold tabular-nums text-amber-700">
-                {draftCount}
-              </p>
-            </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
-              <Coins className="h-5 w-5" />
-            </div>
-          </div>
+              <div className="flex items-center justify-between rounded-2xl border border-[#E8DEC8] bg-white px-5 py-4 shadow-xs">
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-wider text-stone-500">
+                    Draft Entries
+                  </p>
+                  <p className="mt-1 text-2xl font-bold tabular-nums text-amber-700">
+                    {draftCount}
+                  </p>
+                </div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+                  <Coins className="h-5 w-5" />
+                </div>
+              </div>
             </>
           )}
         </section>
@@ -471,16 +472,8 @@ export default function RatesClient() {
                       />
                     </div>
                     <div className="mt-4 grid grid-cols-2 gap-2.5">
-                      <Skeleton.Input
-                        active
-                        block
-                        style={{ height: 58 }}
-                      />
-                      <Skeleton.Input
-                        active
-                        block
-                        style={{ height: 58 }}
-                      />
+                      <Skeleton.Input active block style={{ height: 58 }} />
+                      <Skeleton.Input active block style={{ height: 58 }} />
                     </div>
                     <div className="mt-4 border-t border-[#F1E9DA] pt-3">
                       <Skeleton.Input
@@ -774,7 +767,6 @@ export default function RatesClient() {
                   </p>
                 )}
               </div>
-
             </div>
           </div>
 
