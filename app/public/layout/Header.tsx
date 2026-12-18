@@ -13,11 +13,11 @@ export function Header() {
     .filter(Boolean);
 
   return (
-    <header className="relative bg-gradient-to-b from-[#FDF8F0] to-[#FAF1E2] pt-5 pb-4 md:py-7">
+    <header className="sticky top-0 z-50 border-b border-[#E8D6B8]/70 bg-[#FDF8F0]/90 pt-4 pb-1.5 shadow-[0_2px_12px_rgba(74,14,14,0.05)] backdrop-blur-md sm:pt-5 sm:pb-2">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-center gap-4 sm:gap-6 lg:gap-10">
+        <div className="flex items-center justify-center gap-3 sm:gap-5 lg:gap-8">
           {/* Left Horizontal Gold Line */}
-          <div className="flex-1 max-w-[80px] sm:max-w-[160px] lg:max-w-[260px] h-[1px] bg-gradient-to-r from-transparent via-[#D99B26] to-[#D99B26]" />
+          <div className="flex-1 max-w-[64px] sm:max-w-[140px] lg:max-w-[220px] h-[1px] bg-gradient-to-r from-transparent via-[#D99B26] to-[#D99B26]" />
 
           {/* Brand Lockup */}
           <div className="flex items-center gap-3 sm:gap-4 group focus:outline-none shrink-0">
@@ -27,7 +27,7 @@ export function Header() {
               width={240}
               height={160}
               priority
-              className="h-14 w-auto sm:h-16 md:h-20 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-12 w-auto sm:h-14 md:h-16 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
             />
 
             <div className="text-left sm:text-center">
@@ -47,7 +47,7 @@ export function Header() {
               ) : (
                 <>
                   <h1
-                    className="text-lg sm:text-2xl md:text-[2.15rem] font-bold leading-tight tracking-tight text-[#4A0E0E]"
+                    className="text-lg sm:text-xl md:text-2xl font-bold leading-tight tracking-tight text-[#4A0E0E]"
                     style={{
                       fontFamily: "'Playfair Display', Georgia, serif",
                     }}
@@ -78,7 +78,7 @@ export function Header() {
           </div>
 
           {/* Right Horizontal Gold Line */}
-          <div className="flex-1 max-w-[80px] sm:max-w-[160px] lg:max-w-[260px] h-[1px] bg-gradient-to-l from-transparent via-[#D99B26] to-[#D99B26]" />
+          <div className="flex-1 max-w-[64px] sm:max-w-[140px] lg:max-w-[220px] h-[1px] bg-gradient-to-l from-transparent via-[#D99B26] to-[#D99B26]" />
         </div>
       </div>
     </header>

@@ -96,24 +96,24 @@ export function CalendarBar() {
   return (
     <section
       aria-label="Current Date"
-      className="py-5 md:py-8 px-4 sm:px-6 lg:px-8"
+      className="pt-1 pb-3 md:pt-1.5 md:pb-4 px-4 sm:px-6 lg:px-8"
     >
       <div className="max-w-5xl mx-auto">
         {/* DESKTOP VIEW: Single Unified Pill with Flanking Gold Lines */}
-        <div className="hidden md:flex items-center justify-center gap-6">
+        <div className="hidden md:flex items-center justify-center gap-4">
           {/* Left Gold Line */}
           <div className="flex-1 max-w-[140px] h-[1px] bg-gradient-to-r from-transparent via-[#D99B26] to-[#D99B26]" />
 
           {/* Unified Pill Container */}
-          <div className="flex items-center justify-center gap-4 bg-[#F6E6CE] border border-[#E5CFA8] rounded-full px-10 py-3.5 shadow-sm min-w-[340px]">
-            <CalendarGridIcon className="w-7 h-7 shrink-0" />
+          <div className="flex items-center justify-center gap-3 bg-[#F6E6CE] border border-[#E5CFA8] rounded-full px-7 py-2.5 shadow-sm min-w-[300px]">
+            <CalendarGridIcon className="w-6 h-6 shrink-0" />
             <div className="text-center">
               {isRateLoading ? (
                 <DateSkeleton width={150} />
               ) : (
                 <>
                   <p
-                    className="text-lg font-bold text-[#4A0E0E] leading-snug"
+                    className="text-base md:text-[17px] font-bold text-[#4A0E0E] leading-snug"
                     style={{
                       fontFamily: "'Playfair Display', Georgia, serif",
                     }}
@@ -131,15 +131,15 @@ export function CalendarBar() {
 
         {/* MOBILE VIEW: Single Pill */}
         <div className="flex md:hidden">
-          <div className="w-full flex items-center justify-center gap-3.5 bg-[#F6E6CE] border border-[#E5CFA8] rounded-full px-6 py-2.5 shadow-sm">
-            <CalendarGridIcon className="w-6 h-6 shrink-0" />
+          <div className="w-full flex items-center justify-center gap-3 bg-[#F6E6CE] border border-[#E5CFA8] rounded-full px-5 py-2 shadow-sm">
+            <CalendarGridIcon className="w-5 h-5 shrink-0" />
             <div className="text-center">
               {isRateLoading ? (
                 <DateSkeleton width={140} />
               ) : (
                 <>
                   <p
-                    className="text-base font-bold text-[#4A0E0E] leading-tight"
+                    className="text-[15px] font-bold text-[#4A0E0E] leading-tight"
                     style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
                   >
                     {english.date}

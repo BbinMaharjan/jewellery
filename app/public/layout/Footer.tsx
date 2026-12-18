@@ -7,12 +7,12 @@ import { useLandingData } from "../landing-data";
 
 function ScenicSkylineDivider() {
   return (
-    <div className="relative w-full overflow-hidden leading-none select-none pointer-events-none pt-6 sm:pt-10">
+    <div className="relative w-full overflow-hidden leading-none select-none pointer-events-none pt-2 sm:pt-3">
       <svg
         viewBox="0 0 1440 165"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-24 sm:h-32 md:h-40 preserve-3d"
+        className="w-full h-20 sm:h-24 md:h-28 preserve-3d"
         preserveAspectRatio="none"
       >
         <defs>
@@ -141,14 +141,14 @@ export function Footer() {
     .filter(Boolean);
 
   return (
-    <footer id="contact" className="relative mt-4">
+    <footer id="contact" className="relative z-10">
       {/* Temple Wave Transition */}
       <ScenicSkylineDivider />
 
       {/* Main Maroon Footer Container */}
-      <div className="bg-[#4A0E0E] text-[#FDF8F0] pt-4 pb-7">
+      <div className="bg-[#4A0E0E] text-[#FDF8F0] pt-2 pb-5">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-0 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-0 items-center">
             {/* Column 1: Brand Lockup */}
             <div className="flex items-center justify-center md:justify-end md:pr-10 gap-3.5">
               <Image
@@ -156,7 +156,7 @@ export function Footer() {
                 alt="D Square Jewellers logo"
                 width={240}
                 height={160}
-                className="h-16 w-auto sm:h-20 shrink-0 object-contain"
+                className="h-12 sm:h-14 w-auto shrink-0 object-contain"
               />
               <div>
                 {isSettingsLoading ? (
@@ -175,7 +175,7 @@ export function Footer() {
                 ) : (
                   <>
                     <h2
-                      className="text-xl sm:text-2xl font-bold tracking-tight text-white leading-tight"
+                      className="text-lg sm:text-xl font-bold tracking-tight text-white leading-tight"
                       style={{
                         fontFamily: "'Playfair Display', Georgia, serif",
                       }}
@@ -206,7 +206,7 @@ export function Footer() {
             {/* Column 2: Market Update Info & Contact Details */}
             <div className="md:border-l md:border-[#D99B26]/60 md:pl-10 flex justify-center md:justify-start">
               <ul
-                className="space-y-3 text-xs sm:text-sm text-[#FDF8F0]/95 max-w-sm"
+                className="space-y-2 text-xs sm:text-[13px] text-[#FDF8F0]/95 max-w-sm"
                 style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
               >
                 {/* Refresh / Update Schedule */}
@@ -321,7 +321,7 @@ export function Footer() {
           </div>
 
           {/* Bottom Copyright Bar */}
-          <div className="mt-7 pt-5 border-t border-[#D99B26]/60">
+          <div className="mt-5 pt-4 border-t border-[#D99B26]/60">
             <p
               className="text-center text-xs sm:text-sm text-[#FDF8F0]/90"
               style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}

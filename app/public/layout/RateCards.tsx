@@ -23,7 +23,7 @@ function BullionBarsIllustration({ variant }: { variant: "gold" | "silver" }) {
       width={1376}
       height={768}
       priority
-      className="w-36 sm:w-44 md:w-48 h-auto shrink-0 select-none object-contain drop-shadow-[0_8px_12px_rgba(74,14,14,0.25)]"
+      className="w-32 sm:w-40 md:w-44 h-auto shrink-0 select-none object-contain drop-shadow-[0_8px_12px_rgba(74,14,14,0.25)]"
     />
   );
 }
@@ -91,7 +91,7 @@ function BullionCard({
     >
       {/* Top Metallic Header */}
       <div
-        className={`relative px-4 sm:px-6 pt-3 pb-2 sm:pt-4 sm:pb-3 flex items-center justify-between gap-2 overflow-hidden ${
+        className={`relative px-4 sm:px-5 pt-2.5 pb-1.5 sm:pt-3 sm:pb-2 flex items-center justify-between gap-2 overflow-hidden ${
           isGold
             ? "bg-gradient-to-r from-[#C87D0A] via-[#F2C357] to-[#D48D12]"
             : "bg-gradient-to-r from-[#ADB2B9] via-[#E6E9ED] to-[#B7BCC3]"
@@ -109,7 +109,7 @@ function BullionCard({
         </div>
 
         <h3
-          className="relative z-10 flex-1 text-center text-3xl sm:text-4xl font-bold tracking-tight text-[#4A0E0E] drop-shadow-[0_1px_0_rgba(255,255,255,0.45)]"
+          className="relative z-10 flex-1 text-center text-2xl sm:text-3xl font-bold tracking-tight text-[#4A0E0E] drop-shadow-[0_1px_0_rgba(255,255,255,0.45)]"
           style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
         >
           {title}
@@ -120,18 +120,18 @@ function BullionCard({
       <SeamDiamondIcon variant={variant} />
 
       {/* Bottom White Rate Body */}
-      <div className="px-4 sm:px-6 pt-3 pb-5 sm:pb-6 bg-white">
+      <div className="px-4 sm:px-5 pt-2 pb-4 sm:pb-5 bg-white">
         <div className="flex justify-center">
           {/* Per Tola */}
           <div className="flex flex-col items-center text-center">
             <p
-              className="text-xs sm:text-sm md:text-[15px] font-bold text-[#4A0E0E] mb-2.5"
+              className="text-xs sm:text-sm md:text-[15px] font-bold text-[#4A0E0E] mb-2"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               Per Tola (11.664 g)
             </p>
             <div
-              className="w-full max-w-[210px] bg-[#4A0E0E] text-white font-bold text-lg sm:text-2xl md:text-[26px] py-2.5 sm:py-3 px-3 rounded-xl shadow-sm tracking-tight flex items-center justify-center"
+              className="w-full max-w-[210px] bg-[#4A0E0E] text-white font-bold text-lg sm:text-xl md:text-2xl py-2 sm:py-2.5 px-3 rounded-xl shadow-sm tracking-tight flex items-center justify-center"
               style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
             >
               {loading ? (
@@ -158,10 +158,10 @@ export function RateCards() {
     <section
       id="rates"
       aria-label="Today's Bullion Rates"
-      className="py-4 md:py-6 px-4 sm:px-6 lg:px-8"
+      className="pb-5 md:pb-7 px-4 sm:px-6 lg:px-8"
     >
       <div className="max-w-5xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-7">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 md:gap-6">
           <BullionCard
             title="Gold 24K"
             variant="gold"
