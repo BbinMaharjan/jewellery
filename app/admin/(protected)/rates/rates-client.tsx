@@ -10,13 +10,11 @@ import {
   Button as AntdButton,
   Input as AntdInput,
   Modal,
+  Pagination,
   Select as AntdSelect,
   Skeleton,
-  Table as AntdTable,
-  Tooltip,
   message,
 } from "antd";
-import type { ColumnsType } from "antd/es/table";
 import { formatDateInput, getRateDateLabels } from "@/utils/date";
 import {
   CalendarDays,
@@ -60,8 +58,15 @@ function getRowId(rate: RateEntry): string {
   return rate.id || rate._id || String(rate.rateKey);
 }
 
+const RATE_PAGE_SIZE = 9;
+
 function formatNrs(value: number): string {
   return `NRs. ${value.toLocaleString("en-NP")}`;
+}
+
+function formatUpdatedDate(rate: RateEntry): string {
+  const d = new Date(rate.updatedAt || rate.createdAt);
+  return Number.isNaN(d.getTime()) ? "—" : d.toLocaleDateString("en-NP");
 }
 
 function buildDefaultFormValues(): RateFormValues {
@@ -127,6 +132,7 @@ export default function RatesClient() {
   const [selectedFilter, setSelectedFilter] = useState<
     "All" | "Published" | "Draft"
   >("All");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const initialFormValues = useMemo(() => buildDefaultFormValues(), []);
 
@@ -296,124 +302,15 @@ export default function RatesClient() {
     });
   }, [rates, searchQuery, selectedFilter]);
 
-  const columns: ColumnsType<RateEntry> = [
-    {
-      title: "Date (AD)",
-      key: "date",
-      render: (_, record) => (
-        <p className="font-semibold text-[#3A0A08]">{record.adDateLabel}</p>
-      ),
-    },
-    {
-      title: "Gold / Tola",
-      dataIndex: "gold24K_perTola",
-      key: "gold24K_perTola",
-      align: "right",
-      render: (val: number) => (
-        <span className="font-semibold tabular-nums text-[#8A611C]">
-          {formatNrs(val)}
-        </span>
-      ),
-    },
-    {
-      title: "Silver / Tola",
-      dataIndex: "silver_perTola",
-      key: "silver_perTola",
-      align: "right",
-      render: (val: number) => (
-        <span className="font-semibold tabular-nums text-slate-700">
-          {formatNrs(val)}
-        </span>
-      ),
-    },
-    {
-      title: "Status",
-      dataIndex: "status",
-      key: "status",
-      align: "center",
-      render: (status: "published" | "draft") => (
-        <span
-          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
-            status === "published"
-              ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
-              : "bg-amber-50 text-amber-700 ring-1 ring-amber-200"
-          }`}
-        >
-          <span
-            className={`h-1.5 w-1.5 rounded-full ${
-              status === "published" ? "bg-emerald-500" : "bg-amber-500"
-            }`}
-          />
-          {status === "published" ? "Published" : "Draft"}
-        </span>
-      ),
-    },
-    {
-      title: "Updated",
-      key: "updatedAt",
-      render: (_, record) => {
-        const d = new Date(record.updatedAt || record.createdAt);
-        return (
-          <span className="text-xs text-stone-500">
-            {Number.isNaN(d.getTime()) ? "—" : d.toLocaleDateString("en-NP")}
-          </span>
-        );
-      },
-    },
-    {
-      title: "Actions",
-      key: "actions",
-      align: "right",
-      render: (_, record) => (
-        <div className="flex items-center justify-end gap-1.5">
-          <Tooltip title="Edit rate">
-            <AntdButton
-              size="small"
-              type="text"
-              icon={<Pencil className="h-4 w-4 text-[#4A0E0E]" />}
-              onClick={() => openEditModal(record)}
-              className="hover:!bg-[#F6E6CE]"
-            />
-          </Tooltip>
-          <Tooltip
-            title={
-              record.status === "published"
-                ? "Move to Draft"
-                : "Publish to Landing Page"
-            }
-          >
-            <AntdButton
-              size="small"
-              type="text"
-              icon={
-                record.status === "published" ? (
-                  <EyeOff className="h-4 w-4 text-amber-700" />
-                ) : (
-                  <CheckCircle2 className="h-4 w-4 text-emerald-700" />
-                )
-              }
-              onClick={() => setStatusTarget(record)}
-              className={
-                record.status === "published"
-                  ? "hover:!bg-amber-50"
-                  : "hover:!bg-emerald-50"
-              }
-            />
-          </Tooltip>
-          <Tooltip title="Delete rate">
-            <AntdButton
-              size="small"
-              type="text"
-              danger
-              icon={<Trash2 className="h-4 w-4" />}
-              onClick={() => setDeleteTarget(record)}
-              className="hover:!bg-red-50"
-            />
-          </Tooltip>
-        </div>
-      ),
-    },
-  ];
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredRates.length / RATE_PAGE_SIZE),
+  );
+  const activePage = Math.min(currentPage, totalPages);
+  const paginatedRates = filteredRates.slice(
+    (activePage - 1) * RATE_PAGE_SIZE,
+    activePage * RATE_PAGE_SIZE,
+  );
 
   return (
     <div className="min-h-screen bg-[#FAF6EE] text-[#2B1412]">
@@ -504,29 +401,33 @@ export default function RatesClient() {
           )}
         </section>
 
-        {/* Table Card */}
+        {/* Rates Card View */}
         <section className="overflow-hidden rounded-2xl border border-[#E8DEC8] bg-white shadow-sm">
           {/* Toolbar */}
-          <div className="flex flex-col gap-3 border-b border-[#EFE7D6] px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 border-b border-[#EFE7D6] px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <div className="flex-1 sm:max-w-sm">
               <AntdInput
                 size="large"
                 prefix={<Search className="mr-1 h-4 w-4 text-stone-400" />}
                 placeholder="Search by AD date..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setCurrentPage(1);
+                }}
                 allowClear
                 className="!rounded-xl"
               />
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <AntdSelect
                 size="large"
                 value={selectedFilter}
-                onChange={(val) =>
-                  setSelectedFilter(val as "All" | "Published" | "Draft")
-                }
+                onChange={(val) => {
+                  setSelectedFilter(val as "All" | "Published" | "Draft");
+                  setCurrentPage(1);
+                }}
                 className="w-40"
                 options={[
                   { label: "All Statuses", value: "All" },
@@ -537,52 +438,230 @@ export default function RatesClient() {
               {isLoading ? (
                 <Skeleton.Input active size="small" style={{ width: 110 }} />
               ) : (
-                <span className="hidden text-xs text-stone-500 md:inline">
+                <span className="text-xs text-stone-500">
                   Showing {filteredRates.length} of {total}
                 </span>
               )}
             </div>
           </div>
 
-          <div className="p-2 sm:p-4">
+          <div className="p-4 sm:p-5">
             {isError && (
-              <p className="py-4 text-center text-sm text-red-600">
+              <p className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-center text-sm text-red-600">
                 Failed to load rates. Please refresh the page.
               </p>
             )}
             {isLoading ? (
-              <div className="space-y-3 p-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {Array.from({ length: 6 }).map((_, index) => (
                   <div
                     key={index}
-                    className="flex items-center gap-4 rounded-xl border border-[#F3ECE0] bg-[#FDFBF7] px-4 py-3"
+                    className="rounded-2xl border border-[#E8DEC8] bg-white p-5 shadow-xs"
                   >
-                    <Skeleton.Input
-                      active
-                      size="small"
-                      style={{ width: 120 }}
-                    />
-                    <Skeleton.Input
-                      active
-                      size="small"
-                      style={{ width: 90, marginLeft: "auto" }}
-                    />
-                    <Skeleton.Input active size="small" style={{ width: 90 }} />
-                    <Skeleton.Input active size="small" style={{ width: 90 }} />
-                    <Skeleton.Input active size="small" style={{ width: 90 }} />
-                    <Skeleton.Button active size="small" style={{ width: 72 }} />
+                    <div className="flex items-center justify-between gap-3">
+                      <Skeleton.Input
+                        active
+                        size="small"
+                        style={{ width: 132 }}
+                      />
+                      <Skeleton.Button
+                        active
+                        size="small"
+                        style={{ width: 76 }}
+                      />
+                    </div>
+                    <div className="mt-4 grid grid-cols-2 gap-2.5">
+                      <Skeleton.Input
+                        active
+                        block
+                        style={{ height: 58 }}
+                      />
+                      <Skeleton.Input
+                        active
+                        block
+                        style={{ height: 58 }}
+                      />
+                    </div>
+                    <div className="mt-4 border-t border-[#F1E9DA] pt-3">
+                      <Skeleton.Input
+                        active
+                        size="small"
+                        style={{ width: 110 }}
+                      />
+                    </div>
+                    <div className="mt-3 flex gap-2">
+                      <Skeleton.Button
+                        active
+                        size="small"
+                        style={{ width: 62 }}
+                      />
+                      <Skeleton.Button
+                        active
+                        size="small"
+                        style={{ width: 92 }}
+                      />
+                      <Skeleton.Button
+                        active
+                        size="small"
+                        style={{ width: 68 }}
+                      />
+                    </div>
                   </div>
                 ))}
               </div>
+            ) : filteredRates.length === 0 ? (
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#E0D2B8] bg-[#FDFBF7] px-6 py-14 text-center">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FAF0DC] text-[#B87D14]">
+                  <CalendarDays className="h-6 w-6" />
+                </div>
+                <p className="mt-3 font-serif text-lg font-bold text-[#3A0A08]">
+                  No rate entries found
+                </p>
+                <p className="mt-1 max-w-xs text-xs leading-relaxed text-stone-500">
+                  {searchQuery.trim() || selectedFilter !== "All"
+                    ? "Try adjusting your search or status filter."
+                    : "Add your first daily Gold and Silver rate to get started."}
+                </p>
+              </div>
             ) : (
-              <AntdTable
-                rowKey={(record) => getRowId(record)}
-                dataSource={filteredRates}
-                columns={columns}
-                scroll={{ x: "max-content" }}
-                locale={{ emptyText: "No rate entries found" }}
-                pagination={{ pageSize: 10, showSizeChanger: false }}
-              />
+              <>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                  {paginatedRates.map((rate) => (
+                    <article
+                      key={getRowId(rate)}
+                      className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#E8DEC8] bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-[#D9B46A] hover:shadow-md"
+                    >
+                      <div
+                        className={`absolute inset-x-0 top-0 h-1 ${
+                          rate.status === "published"
+                            ? "bg-gradient-to-r from-emerald-400 to-emerald-600"
+                            : "bg-gradient-to-r from-amber-300 to-amber-500"
+                        }`}
+                      />
+
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#B08A4A]">
+                            Rate Date
+                          </p>
+                          <h3
+                            className="mt-0.5 truncate font-serif text-lg font-bold text-[#3A0A08]"
+                            title={rate.adDateLabel}
+                          >
+                            {rate.adDateLabel}
+                          </h3>
+                          {rate.adWeekday && (
+                            <p className="text-xs text-stone-500">
+                              {rate.adWeekday}
+                            </p>
+                          )}
+                        </div>
+                        <span
+                          className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
+                            rate.status === "published"
+                              ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
+                              : "bg-amber-50 text-amber-700 ring-1 ring-amber-200"
+                          }`}
+                        >
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full ${
+                              rate.status === "published"
+                                ? "bg-emerald-500"
+                                : "bg-amber-500"
+                            }`}
+                          />
+                          {rate.status === "published" ? "Published" : "Draft"}
+                        </span>
+                      </div>
+
+                      <div className="mt-4 grid grid-cols-2 gap-2.5">
+                        <div className="rounded-xl border border-amber-200/70 bg-gradient-to-br from-[#FDF6E7] to-[#FAF0DA] px-3 py-2.5">
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#8A611C]">
+                            Gold 24K / Tola
+                          </p>
+                          <p className="mt-1 text-sm font-bold tabular-nums text-[#8A611C] sm:text-base">
+                            {formatNrs(rate.gold24K_perTola)}
+                          </p>
+                        </div>
+                        <div className="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-slate-100/80 px-3 py-2.5">
+                          <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                            Silver / Tola
+                          </p>
+                          <p className="mt-1 text-sm font-bold tabular-nums text-slate-700 sm:text-base">
+                            {formatNrs(rate.silver_perTola)}
+                          </p>
+                        </div>
+                      </div>
+
+                      {rate.remarks?.trim() && (
+                        <p className="mt-3 line-clamp-2 rounded-lg border border-[#F1E9DA] bg-[#FDFBF7] px-3 py-2 text-xs leading-relaxed text-stone-600">
+                          {rate.remarks.trim()}
+                        </p>
+                      )}
+
+                      <div className="mt-auto">
+                        <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#F1E9DA] pt-3 text-[11px] text-stone-500">
+                          <span>Updated {formatUpdatedDate(rate)}</span>
+                        </div>
+
+                        <div className="mt-3 flex flex-wrap items-center gap-2">
+                          <AntdButton
+                            size="small"
+                            icon={<Pencil className="h-3.5 w-3.5" />}
+                            onClick={() => openEditModal(rate)}
+                            className="!inline-flex !h-8 !items-center !gap-1 !rounded-lg !border-[#E8DEC8] !bg-white !px-2.5 !text-xs !font-semibold !text-[#4A0E0E] hover:!border-[#D99B26] hover:!text-[#8A611C]"
+                          >
+                            Edit
+                          </AntdButton>
+                          <AntdButton
+                            size="small"
+                            icon={
+                              rate.status === "published" ? (
+                                <EyeOff className="h-3.5 w-3.5" />
+                              ) : (
+                                <CheckCircle2 className="h-3.5 w-3.5" />
+                              )
+                            }
+                            onClick={() => setStatusTarget(rate)}
+                            className={
+                              rate.status === "published"
+                                ? "!inline-flex !h-8 !items-center !gap-1 !rounded-lg !border-amber-200 !bg-amber-50 !px-2.5 !text-xs !font-semibold !text-amber-800 hover:!border-amber-300 hover:!bg-amber-100"
+                                : "!inline-flex !h-8 !items-center !gap-1 !rounded-lg !border-emerald-200 !bg-emerald-50 !px-2.5 !text-xs !font-semibold !text-emerald-800 hover:!border-emerald-300 hover:!bg-emerald-100"
+                            }
+                          >
+                            {rate.status === "published"
+                              ? "Move to Draft"
+                              : "Publish"}
+                          </AntdButton>
+                          <AntdButton
+                            size="small"
+                            type="text"
+                            danger
+                            icon={<Trash2 className="h-3.5 w-3.5" />}
+                            onClick={() => setDeleteTarget(rate)}
+                            className="!inline-flex !h-8 !items-center !gap-1 !rounded-lg !px-2.5 !text-xs !font-semibold hover:!bg-red-50"
+                          >
+                            Delete
+                          </AntdButton>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+
+                {filteredRates.length > RATE_PAGE_SIZE && (
+                  <div className="mt-6 flex justify-center border-t border-[#EFE7D6] pt-5">
+                    <Pagination
+                      current={activePage}
+                      pageSize={RATE_PAGE_SIZE}
+                      total={filteredRates.length}
+                      onChange={setCurrentPage}
+                      showSizeChanger={false}
+                      size="small"
+                    />
+                  </div>
+                )}
+              </>
             )}
           </div>
         </section>
